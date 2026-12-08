@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에스제이제어 | 자동제어 · PLC · 제어반 제작 · 밴딩기 랩핑기 A/S</title>
+<meta name="description" content="자동제어 · PLC 전문 에스제이제어. 전장설계 · 판넬(제어반) 제작, PLC 프로그램 · 터치 작화, 자동화설비 유지보수, 밴딩기 · 랩핑기 A/S. 설계부터 시운전 · 사후관리까지 한 곳에서.">
+<meta name="keywords" content="자동제어, PLC, 제어반 제작, 판넬 제작, 전장설계, 터치 작화, HMI, LS PLC, XGB, 미쓰비시 PLC, 밴딩기 수리, 랩핑기 수리, 자동화설비 유지보수, 경기">
+<meta property="og:title" content="에스제이제어 - 자동제어 · PLC 전문">
+<meta property="og:description" content="전장설계 · 판넬 제작 · PLC 프로그램 · 터치 작화 · 설비 유지보수 · 밴딩기 랩핑기 A/S">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sjcontrol.github.io/">
+<meta property="og:image" content="https://sjcontrol.github.io/bg.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#121417;--k2:#1c1f24;--k3:#2a2e35;--a:#ff7a1a;--g:#8a9099;--t:#c9ced5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans KR",sans-serif;color:#fff;background:var(--k);line-height:1.6;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* 위 줄 */
+header{position:absolute;left:0;right:0;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:42px;height:42px}
+.brand b{font-size:20px;font-weight:900;display:block;line-height:1.1}
+.brand small{display:block;font-size:11px;color:#aab;letter-spacing:4px;line-height:1.2}
+nav{display:flex;gap:34px;font-weight:500}
+nav a:hover{color:var(--a)}
+
+/* 첫 화면 */
+.hero{min-height:760px;position:relative;display:flex;align-items:flex-end;padding:160px 0 130px;
+ background:linear-gradient(180deg,rgba(18,20,23,.85) 0%,rgba(18,20,23,0) 22%),linear-gradient(90deg,rgba(18,20,23,.94) 0%,rgba(18,20,23,.7) 45%,rgba(18,20,23,.25) 100%),url(bg.jpg) center/cover}
+.hero .wrap{width:100%}
+.hero .tag{display:inline-block;color:var(--a);font-weight:700;letter-spacing:3px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:64px;font-weight:900;line-height:1.2;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p{font-size:19px;color:var(--t);margin-bottom:38px}
+.btn{display:inline-block;padding:16px 30px;font-weight:700;border-radius:4px;margin:0 10px 10px 0}
+.btn.a{background:var(--a);color:#fff}
+.btn.l{border:1.5px solid #fff}
+
+/* 하는 일 띠 */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-70px;position:relative;z-index:2}
+.strip div{background:var(--k2);padding:30px 26px;border-top:3px solid var(--k3)}
+.strip div:hover{border-top-color:var(--a)}
+.strip b{display:block;font-size:13px;color:var(--a);letter-spacing:2px;margin-bottom:8px}
+.strip h3{font-size:19px;margin-bottom:10px}
+.strip ul{list-style:none;font-size:14px;color:var(--g)}
+.strip li{margin-bottom:3px}
+
+section{padding:96px 0}
+.h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:16px}
+.h small{display:block;color:var(--a);font-weight:700;letter-spacing:3px;font-size:13px;margin-bottom:6px}
+.h h2{font-size:34px;font-weight:900}
+.h p{color:var(--g);margin-top:6px}
+.h a.more{color:var(--a);font-weight:700;white-space:nowrap}
+
+/* 진행 순서 */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:var(--k2);padding:28px 22px;position:relative}
+.step .n{font-size:32px;font-weight:900;color:var(--k3);line-height:1;margin-bottom:14px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step span{font-size:14px;color:var(--g)}
+.step:not(:last-child):after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:2px solid var(--a);border-right:2px solid var(--a);transform:translateY(-50%) rotate(45deg);z-index:1}
+
+/* 장비 */
+.eq{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--a)}
+.eq div{padding:24px 22px;border-bottom:1px solid var(--k3)}
+.eq b{display:block;font-size:13px;color:var(--g);font-weight:500;margin-bottom:4px}
+.eq span{font-size:18px;font-weight:700}
+
+/* 작업 사례 */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.gal a{background:linear-gradient(180deg,rgba(18,20,23,0) 30%,rgba(18,20,23,.75) 65%,rgba(18,20,23,.97) 100%),var(--p,#2b3037) var(--pos,center)/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
+.gal a:hover{outline:2px solid var(--a);outline-offset:-2px}
+.gal a:first-child{grid-row:span 2}
+.gal small{color:var(--a);font-weight:700;font-size:12px;letter-spacing:1px}
+.gal b{font-size:16px}
+.gal i{position:absolute;top:16px;left:18px;font-style:normal;font-size:13px;color:#6d747d}
+
+/* 문의 */
+.contact{background:linear-gradient(90deg,rgba(18,20,23,.96),rgba(18,20,23,.85)),url(bg.jpg) center/cover;border-top:3px solid var(--a)}
+.ct{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.ct h2{font-size:38px;font-weight:900;line-height:1.3;margin-bottom:14px}
+.ct h2 em{font-style:normal;color:var(--a)}
+.ct p{color:var(--t);margin-bottom:28px}
+.ct dl{display:grid;grid-template-columns:90px 1fr;row-gap:14px;background:var(--k2);padding:30px;font-size:16px}
+.ct dt{color:var(--g)}
+.ct dd{font-weight:500}
+.ct dd a:hover{color:var(--a)}
+
+footer{background:#0b0c0e;color:#6d747d;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.mbar{display:none}
+
+@media (max-width:900px){
+  nav{display:none}
+  header .wrap{height:68px}
+  .hero{min-height:600px;padding:120px 0 110px;background:linear-gradient(180deg,rgba(18,20,23,.88) 0%,rgba(18,20,23,.72) 60%,rgba(18,20,23,.9) 100%),url(bg.jpg) 70% center/cover}
+  .hero h1{font-size:38px}
+  .hero p{font-size:16px}
+  .strip{grid-template-columns:1fr 1fr;margin-top:-50px}
+  .strip div{padding:22px 18px}
+  section{padding:64px 0}
+  .h{flex-direction:column;align-items:flex-start}
+  .h h2{font-size:26px}
+  .steps{grid-template-columns:1fr}
+  .step{display:flex;align-items:center;gap:18px;padding:18px}
+  .step .n{margin:0;font-size:26px;width:44px}
+  .step:not(:last-child):after{display:none}
+  .eq{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}
+  .gal a:first-child{grid-column:span 2;grid-row:auto}
+  .ct{grid-template-columns:1fr;gap:28px}
+  .ct h2{font-size:28px}
+  .ct dl{grid-template-columns:70px 1fr;padding:22px;font-size:15px}
+  footer{padding-bottom:84px}
+  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20}
+  .mbar a{display:block;padding:16px 0;text-align:center;font-weight:700;font-size:16px;background:var(--a);color:#fff}
+}
+@media (max-width:520px){
+  .strip{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.png" alt="에스제이제어 로고"><div><b>에스제이제어</b><small>SJ CONTROL</small></div></a>
+    <nav><a href="#service">하는 일</a><a href="#process">진행 순서</a><a href="#cases">작업 사례</a><a href="#contact">문의</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">자동제어 · PLC 전문</span>
+    <h1>멈춘 설비를<br><em>다시 움직이게</em></h1>
+    <p>설계부터 제작, 시운전, 사후관리까지 한 곳에서 처리합니다.</p>
+    <a class="btn a" href="#contact">견적 · 문의하기</a><a class="btn l" href="#cases">작업 사례 보기</a>
+  </div>
+</div>
+
+<div class="wrap" id="service">
+  <div class="strip">
+    <div><b>01</b><h3>전장설계 · 판넬 제작</h3><ul><li>전기도면 (EPLAN · CAD)</li><li>제어반 · 조작반 제작</li><li>개조 · 증설</li></ul></div>
+    <div><b>02</b><h3>PLC · 터치 작화</h3><ul><li>LS XGB · XGK (XG5000)</li><li>미쓰비시 PLC</li><li>HMI 화면 설계</li></ul></div>
+    <div><b>03</b><h3>설비 유지보수</h3><ul><li>설비 점검</li><li>고장 진단 · 수리</li><li>개조 · 증설</li></ul></div>
+    <div><b>04</b><h3>밴딩기 · 랩핑기 A/S</h3><ul><li>고장 수리</li><li>부품 교체</li><li>정기 점검</li></ul></div>
+  </div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="h"><div><small>PROCESS</small><h2>진행 순서</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><div><b>문의 · 상담</b><span>문의 글 · 메일 · 사진</span></div></div>
+      <div class="step"><div class="n">02</div><div><b>현장 확인 · 견적</b><span>설비 확인 후 견적서</span></div></div>
+      <div class="step"><div class="n">03</div><div><b>설계 · 제작</b><span>도면 · 제어반 · 프로그램</span></div></div>
+      <div class="step"><div class="n">04</div><div><b>설치 · 시운전</b><span>현장 설치 · 동작 확인</span></div></div>
+      <div class="step"><div class="n">05</div><div><b>사후관리</b><span>A/S · 정기 점검</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="equip" style="padding-top:0">
+  <div class="wrap">
+    <div class="h"><div><small>EQUIPMENT</small><h2>주요 취급 장비 · 프로그램</h2></div></div>
+    <div class="eq">
+      <div><b>PLC</b><span>LS산전 · 미쓰비시</span></div>
+      <div><b>HMI (터치)</b><span>LS · 미쓰비시</span></div>
+      <div><b>설계</b><span>EPLAN P8 · AutoCAD</span></div>
+      <div><b>인버터 · 서보</b><span>LS · 미쓰비시 등</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="h"><div><small>WORKS</small><h2>작업 사례</h2><p>현장 작업과 고장 · 해결 기록은 블로그에 올리고 있습니다.</p></div><a class="more" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">블로그에서 더 보기 →</a></div>
+    <div class="gal">
+      <a style="--p:url(work1.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>판넬 제작</small><b>밴딩기 PLC 제어반</b></a>
+      <a style="--p:url(work2.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>배선 작업</small><b>선번호 · 단자 정리</b></a>
+      <a style="--p:url(work3.jpg);--pos:center 30%" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>랩핑기</small><b>터치 조작반</b></a>
+      <a style="--p:url(work4.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>인버터</small><b>모터 속도 제어</b></a>
+      <a style="--p:url(work5.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>설비 개조</small><b>제어반 교체 · 증설</b></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <h2>설비 고민,<br><em>편하게 물어보세요</em></h2>
+        <p>제어반 신규 · 개조 · 수리 · 부품 견적, 궁금한 점 모두 문의 주세요.<br>설비 사진이나 도면을 같이 보내 주시면 확인 후 연락드립니다.</p>
+        <a class="btn a" href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1" target="_blank" rel="noopener">문의 글 남기기</a>
+      </div>
+      <dl>
+        <dt>메일</dt><dd><a href="mailto:freebattl@naver.com">freebattl@naver.com</a></dd>
+        <dt>블로그</dt><dd><a href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">blog.naver.com/freebattl</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>에스제이제어 · 대표 이상진 · 사업자등록번호 364-11-02039</span>
+    <span>freebattl@naver.com</span>
+  </div>
+</footer>
+
+<div class="mbar"><a href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1" target="_blank" rel="noopener">문의 글 남기기</a></div>
+
+</body>
+</html>
