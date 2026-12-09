@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랩핑기 제어반 · 터치 조작반 | 에스제이제어 작업 사례</title>
+<meta name="description" content="팔레트 랩핑기의 제어반과 조작반을 맡았습니다. 배선부터 PLC 프로그램, 터치 화면까지 만들었고, 턴테이블 · 헤드 · 필름 송출을 인버터로 따로 제어해 조작반에서 터치 화면과 속도 볼륨으로 다룹니다.">
+<meta property="og:title" content="랩핑기 제어반 · 터치 조작반 - 에스제이제어">
+<meta property="og:image" content="https://sjcontrol.github.io/c2_1.jpg">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#121417;--k2:#1c1f24;--k3:#2a2e35;--a:#ff7a1a;--g:#8a9099;--t:#c9ced5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans KR",sans-serif;color:#fff;background:var(--k);line-height:1.7;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--k3)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px}
+.brand b{font-size:19px;font-weight:900}
+.back{color:var(--t);font-size:15px} .back:hover{color:var(--a)}
+.top{padding-top:56px;padding-bottom:36px}
+.top small{color:var(--a);font-weight:700;letter-spacing:2px;font-size:14px}
+.top h1{font-size:42px;font-weight:900;line-height:1.3;margin:8px 0 16px}
+.top p{color:var(--t);font-size:18px;max-width:760px}
+.hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:var(--k2)}
+.body{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding-top:48px;padding-bottom:48px}
+h2{font-size:20px;margin-bottom:14px}
+h2:before{content:"";display:inline-block;width:4px;height:18px;background:var(--a);margin-right:10px;vertical-align:-2px}
+ul{list-style:none}
+.did li{padding:12px 0 12px 28px;border-bottom:1px solid var(--k3);position:relative;font-size:16px}
+.did li:before{content:"✓";position:absolute;left:4px;color:var(--a);font-weight:900}
+.side{background:var(--k2);padding:28px;align-self:start}
+.side li{color:var(--t);padding:6px 0;font-size:15px}
+.side .y{color:var(--g);font-size:14px;margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:56px}
+.gal figure{background:var(--k2)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal figcaption{font-size:14px;color:var(--t);padding:10px 14px}
+.cta{border-top:3px solid var(--a);background:var(--k2);padding:44px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{font-size:24px}
+.cta p{color:var(--t)}
+.btn{display:inline-block;padding:15px 28px;font-weight:700;border-radius:4px;background:var(--a);color:#fff}
+.more{display:flex;gap:12px;flex-wrap:wrap;padding-top:36px;padding-bottom:56px}
+.more a{border:1px solid var(--k3);padding:10px 16px;font-size:14px;color:var(--t)} .more a:hover{border-color:var(--a);color:#fff}
+footer{background:#0b0c0e;color:#6d747d;font-size:13px;padding:28px 0}
+@media (max-width:900px){
+ .top{padding-top:36px;padding-bottom:24px} .top h1{font-size:28px} .top p{font-size:16px}
+ .hero{aspect-ratio:4/3} .body{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:32px}
+ .gal{grid-template-columns:1fr 1fr} .cta .btn{width:100%;text-align:center}
+}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="에스제이제어"><b>에스제이제어</b></a><a class="back" href="index.html#cases">← 작업 사례 목록</a></div></header>
+<div class="wrap top"><small>랩핑기 · 프로그램 · 2024</small><h1>랩핑기 제어반 · 터치 조작반</h1><p>팔레트 랩핑기의 제어반과 조작반을 맡았습니다. 배선부터 PLC 프로그램, 터치 화면까지 만들었고, 턴테이블 · 헤드 · 필름 송출을 인버터로 따로 제어해 조작반에서 터치 화면과 속도 볼륨으로 다룹니다.</p></div>
+<div class="wrap"><img class="hero" src="c2_1.jpg" alt="랩핑기 제어반 · 터치 조작반"></div>
+<div class="wrap body">
+ <div><h2>작업 내용</h2><ul class="did"><li>랩핑기 제어반 배선</li><li>PLC 프로그램 작성</li><li>터치 화면 작화</li><li>턴테이블 · 헤드 · 필름 인버터 속도 제어</li><li>조작반 속도 볼륨 · 선택 스위치</li></ul></div>
+ <div class="side"><h2>PLC 및 인버터</h2><ul><li>터치 : Weintek</li><li>인버터 : LS</li><li>마그네트 · 차단기 : LS</li></ul><p class="y">작업 연도 2024</p></div>
+</div>
+<div class="wrap gal"><figure><img src="c2_2.jpg" alt="터치 조작반" loading="lazy"><figcaption>터치 조작반</figcaption></figure><figure><img src="c2_3.jpg" alt="인버터 5대" loading="lazy"><figcaption>인버터 5대</figcaption></figure><figure><img src="c2_4.jpg" alt="단자 배선" loading="lazy"><figcaption>단자 배선</figcaption></figure></div>
+<div class="cta"><div class="wrap"><div><h3>비슷한 설비로 고민 중이세요?</h3><p>사진이나 도면을 보내 주시면 확인 후 연락드립니다.</p></div>
+<a class="btn" href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1" target="_blank" rel="noopener">문의 글 남기기</a></div></div>
+<div class="wrap more"><a href="case1.html">밴딩기 PLC 제어반 신규 제작</a><a href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">자세한 기술 이야기는 블로그에서 →</a></div>
+<footer><div class="wrap">에스제이제어 · 대표 이상진 · 사업자등록번호 364-11-02039 · freebattl@naver.com</div></footer>
+</body></html>

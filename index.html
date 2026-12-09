@@ -78,7 +78,7 @@ section{padding:96px 0}
 /* 작업 사례 */
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
 .gal a{background:linear-gradient(180deg,rgba(18,20,23,0) 30%,rgba(18,20,23,.75) 65%,rgba(18,20,23,.97) 100%),var(--p,#2b3037) var(--pos,center)/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;position:relative;overflow:hidden}
-.gal a:hover{outline:2px solid var(--a);outline-offset:-2px}
+.gal a[href]:hover{outline:2px solid var(--a);outline-offset:-2px}
 .gal a:first-child{grid-row:span 2}
 .gal small{color:var(--a);font-weight:700;font-size:12px;letter-spacing:1px}
 .gal b{font-size:16px}
@@ -185,13 +185,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="cases" style="padding-top:0">
   <div class="wrap">
-    <div class="h"><div><small>WORKS</small><h2>작업 사례</h2><p>현장 작업과 고장 · 해결 기록은 블로그에 올리고 있습니다.</p></div><a class="more" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">블로그에서 더 보기 →</a></div>
+    <div class="h"><div><small>WORKS</small><h2>작업 사례</h2><p>사진을 누르면 무엇을 했는지 볼 수 있습니다.</p></div><a class="more" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">블로그에서 더 보기 →</a></div>
     <div class="gal">
-      <a style="--p:url(work1.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>판넬 제작</small><b>밴딩기 PLC 제어반</b></a>
-      <a style="--p:url(work2.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>배선 작업</small><b>선번호 · 단자 정리</b></a>
-      <a style="--p:url(work3.jpg);--pos:center 30%" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>랩핑기</small><b>터치 조작반</b></a>
-      <a style="--p:url(work4.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>인버터</small><b>모터 속도 제어</b></a>
-      <a style="--p:url(work5.jpg)" href="https://blog.naver.com/freebattl" target="_blank" rel="noopener"><small>설비 개조</small><b>제어반 교체 · 증설</b></a>
+      <a style="--p:url(work1.jpg)" href="case1.html"><small>판넬 제작</small><b>밴딩기 PLC 제어반</b></a>
+      <a style="--p:url(work2.jpg)" href="case1.html"><small>배선 작업</small><b>선번호 · 단자 정리</b></a>
+      <a style="--p:url(work3.jpg);--pos:center 30%" href="case2.html"><small>랩핑기</small><b>터치 조작반</b></a>
+      <a style="--p:url(work4.jpg)"><small>인버터</small><b>모터 속도 제어</b></a>
+      <a style="--p:url(work5.jpg)"><small>설비 개조</small><b>제어반 교체 · 증설</b></a>
     </div>
   </div>
 </section>
