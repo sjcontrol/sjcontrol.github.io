@@ -52,6 +52,7 @@ label.i{display:flex;gap:6px;align-items:center}
 .cta b{font-size:22px;font-weight:600}.cta p{margin:4px 0 0;color:#c9d6e6;font-size:16px}.cta a{background:#fff;color:#12305a;font-weight:600;font-size:17px;padding:13px 26px;border-radius:4px;text-decoration:none}.cta a:hover{background:#c9d6e6}
 @media(max-width:560px){.site{height:60px}.site .b{font-size:19px}#view{height:62vh;min-height:340px}#cams button{min-height:34px;padding:3px 9px;font-size:13px}}
 .sw{display:flex;gap:6px;margin-bottom:10px}.sw a{padding:9px 18px;border:1px solid #a7b3b6;border-radius:5px;background:#fff;color:#12305a;text-decoration:none;font-weight:600}.sw a[aria-current]{background:#12305a;color:#fff}
+.pt{margin:12px max(12px,calc((100vw - 1476px)/2)) 0;padding:14px 16px;background:#fff;border:1px solid #cbd4d6;border-radius:6px}.pt h2{margin:0 0 10px;font-size:15px}.pt ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pt li{padding:10px 12px;background:#eef2f3;border-radius:5px}.pt b{display:block;font-size:17px;color:#12305a}.pt span{color:#47555a}@media(max-width:560px){.pt ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body><header class="site"><a class="b" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><a href="index.html">← 홈으로</a></header><main><nav class="sw" aria-label="시뮬레이터 고르기"><a href="simulator.html">랩핑기</a><a href="banding.html" aria-current="page">밴딩기</a></nav>
@@ -66,7 +67,7 @@ label.i{display:flex;gap:6px;align-items:center}
   <div id="cams"><button data-c="band" id="cBandF" aria-pressed="false">밴드 따라가기</button><button data-c="all">전체</button><button data-c="head">해드</button><button data-c="arch" id="cArch">하부 아치</button><button data-c="back">뒤에서</button><button data-c="top">위에서</button></div></div>
  <a class="ask" target="_blank" rel="noopener">이 조건으로 견적 요청</a>
  <section class="p"><h2>한 줄 묶는 순서</h2><div id="steps"></div></section>
- <section class="p nums"><div><b id="nT"></b>지금 장력</div><div><b id="nY"></b><span id="nYl"></span></div><div><b id="nB"></b>묶은 줄</div><div><b id="nLine"></b>한 줄 (아치 이동 포함)</div><div><b id="nCyc"></b>파레트 1개</div><div><b id="nUse"></b>파레트 1개 밴드 사용량 (둘레에 겹침 10cm 더함)</div><div><b id="nCnt"></b>완료</div></section>
+ <section class="p nums"><div><b id="nT"></b>지금 장력</div><div><b id="nY"></b><span id="nYl"></span></div><div><b id="nB"></b>묶은 줄</div><div><b id="nLine"></b>한 줄 (아치 이동 포함)</div><div><b id="nCyc"></b>파레트 1개</div><div><b id="nUse"></b><span id="nUseL"></span></div><div><b id="nCnt"></b>완료</div></section>
  <section class="p"><h2>히터식과 마찰식 비교 (시간은 지금 설정으로 계산)</h2><div class="tw"><table id="cmp"></table></div></section>
 </div>
 <div class="col">
@@ -78,12 +79,13 @@ label.i{display:flex;gap:6px;align-items:center}
  <section class="p"><h2>기록</h2><div id="log"></div></section>
  <p class="note">동작 순서를 보여 드리는 시뮬레이터입니다. 속도, 시간, 장력, 시간당 수량은 참고값이며 실제 장비와 다를 수 있습니다.</p>
 </div></div></main>
+<section class="pt"><h2>함께하는 곳</h2><ul><li><b>디디에스엠자동화</b><span>랩핑기 · 밴딩기 기계 제작</span></li><li><b>에스제이제어</b><span>전기 · 제어</span></li><li><b>디디에스엠</b><span>밴드 · 랩 소모자재 납품</span></li></ul></section>
 <div class="cta"><div><b>랩핑기 · 밴딩기 제작과 수리, 상담해 드립니다</b><p>적재물 크기와 시간당 수량을 알려 주시면 확인하고 답변드립니다.</p></div><a href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1" target="_blank" rel="noopener">문의 글 남기기</a></div>
 <script src="three.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["at","하부 아치 이동 시간","초",.5,4,.1,1.5],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
+const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["bw","밴드 폭","mm",12,19,3.5,15.5],["bt","밴드 두께","mm",.5,1,.05,.7],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["at","하부 아치 이동 시간","초",.5,4,.1,1.5],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
 const CFG={kind:"h",type:"heat",load:"box"};
 
 
@@ -156,7 +158,7 @@ let build=()=>{};
 function reset(){sim=new Strap(CFG);sim.onlog=log;faultBtns();leds();build()}
 let cmpT=0;const later=()=>{clearTimeout(cmpT);cmpT=setTimeout(compare,200)};
 DEF.forEach(([k,n,u,a,b,s,d])=>{const l=document.createElement("label");l.className="set";l.innerHTML=`<span>${n}</span><output></output><input type="range" id="s_${k}" min="${a}" max="${b}" step="${s}" value="${d}">`;const i=l.children[2],f=()=>{CFG[k]=+i.value;l.children[1].textContent=(k==="tk"?ten(CFG):i.value)+" "+u+(k!=="tk"?"":ten(CFG)<CFG.tk?" (최대)":!heat()&&CFG.tk>120?" (PET만)":"")};
- i.oninput=()=>{f();times();later()};i.show=f;if("LWH".includes(k)||k==="nb")i.onchange=reset;f();$("sets").append(l)});
+ i.oninput=()=>{f();times();later()};i.show=f;if("LWH".includes(k)||k==="nb"||k==="bw")i.onchange=reset;f();$("sets").append(l)});
 function avail(){const h=heat();for(const[k,v]of[["av",CFG.kind==="h"],["at",CFG.kind!=="h"],["hm",h],["hc",h],["vt",!h],["vc",!h]])$("s_"+k).closest("label").style.display=v?"":"none";$("s_tk").show()}
 $("load").onchange=()=>{CFG.load=$("load").value;["L","W","H"].forEach((k,i)=>{const e=$("s_"+k);e.value=LOAD[CFG.load][i];e.oninput()});reset()};
 function setType(t){CFG.type=t;document.querySelectorAll("#type button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));avail();reset();later()}
@@ -171,7 +173,7 @@ function compare(){const r={};for(const t of["heat","fric"]){r[t]=measure({...CF
  $("cmp").innerHTML=`<thead><tr><th></th><th scope="col">히터식</th><th scope="col">마찰식</th></tr></thead><tbody>`+row("붙이는 방법","달군 히터로 녹여서 누름","빠르게 비벼 생기는 열")+row("쓰는 밴드","PP","PP, PET")+row("최대 장력 (참고값)","70kg","PP 120kg, PET 150kg")+row("예열","필요","필요 없음")+row("한 줄 묶는 시간",r.heat.line.toFixed(1)+"초",r.fric.line.toFixed(1)+"초")+Object.keys(KN).map(k=>row(KN[k]+" 시간당 파레트"+(k===CFG.kind?" (지금)":""),r.heat[k],r.fric[k])).join("")+"</tbody>"}
 function ui(){const c=CFG,s=sim,p=s.pose,L=s.q[1];$("state").textContent=!running&&s.time===0?"자동 운전을 누르면 시작합니다":(running?"":"멈춤: ")+tx(s.st,0);$("why").textContent=(["IN","ARCH","ARCR","STEP"].includes(s.st)?"":Math.min(L.b+1,c.nb)+"번째 줄: ")+tx(s.st,1)+(["FEED","MISS"].includes(s.st)?" (나간 밴드 "+(PER(c)*(s.st==="FEED"?s.u:.75*(1-s.u))).toFixed(1)+" / "+PER(c).toFixed(1)+"m)":s.st==="REV"?" (되감은 밴드 "+(p.rev*Math.max(.1,PER(c)-GIRTH(c))).toFixed(2)+"m)":"");$("alarm").style.display=s.alarm?"block":"none";$("alarm").textContent=s.alarm+(s.jam||s.empty||s.bad?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
  $("nT").textContent=Math.round(tkg(s))+"kg";$("nY").textContent=c.kind==="h"?Math.round(s.by*1000)+"mm":s.la>.98?"파레트 밑":s.la<.02?"뒤로 빠짐":"움직이는 중";$("nB").textContent=(s.st==="IN"?c.nb:L.b)+" / "+c.nb+"줄";$("nLine").textContent=s.lastLine?s.lastLine.toFixed(1)+"초":"첫 줄 중";
- const b=s.last,t=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=t&&s.cnt>1?t.toFixed(0)+"초 · "+(3600/t).toFixed(0)+"개/h":"첫 파레트 중";$("nUse").textContent=((GIRTH(c)+.1)*c.nb).toFixed(1)+"m";$("nCnt").textContent=s.cnt+"개";
+ const b=s.last,t=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=t&&s.cnt>1?t.toFixed(0)+"초 · "+(3600/t).toFixed(0)+"개/h":"첫 파레트 중";$("nUse").textContent=((GIRTH(c)+.1)*c.nb).toFixed(1)+"m";$("nUseL").textContent="파레트 1개 밴드 사용량 (폭 "+c.bw+"mm · 두께 "+c.bt+"mm, 줄마다 겹침 10cm 더함)";$("nCnt").textContent=s.cnt+"개";
  LED.forEach(([k,d])=>d.classList.toggle("on",!!s.io[k]));STP.forEach(([k,d])=>d.classList.toggle("on",k===s.st||s.st==="MISS"&&k==="FEED"))}
 
 function tkg(s){const p=s.pose;return p.rel?0:p.rev*5+p.ten*(ten(CFG)-5)}
@@ -238,19 +240,19 @@ else (()=>{
 
  
  const bandTex=()=>tex(32,128,(g,w,h)=>{g.fillStyle="#d9e022";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,125,0,.45)";g.lineWidth=2;for(let y=-32;y<h+32;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+16);g.moveTo(w,y);g.lineTo(0,y+16);g.stroke()}g.fillStyle="#2b3205";g.fillRect(0,0,w,14);g.fillStyle="rgba(90,95,0,.6)";g.fillRect(0,0,2,h);g.fillRect(w-2,0,2,h)},1,1);
- const BW=.0095,FLOW=bandTex(),FLT=M("#fff",.4,0,{map:FLOW});
+ const FLOW=bandTex(),FLT=M("#fff",.4,0,{map:FLOW});
  
  function along(g){const u=g.attributes.uv,L=g.parameters.path.getLength();for(let i=0;i<u.count;i++)u.setXY(i,u.getY(i),u.getX(i)*L*10);return g}
  
  function round(Q,R){const o=[],S=8,C=7,m=Q.length-1;let p=Q[0];for(let i=1;i<=m;i++){const a=Q[i-1],b=Q[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6,d=[(b[0]-a[0])/l,(b[1]-a[1])/l],r=i<m?Math.min(R,l*.45):0,e=[b[0]-d[0]*r,b[1]-d[1]*r];for(let k=0;k<S;k++)o.push([p[0]+(e[0]-p[0])*k/S,p[1]+(e[1]-p[1])*k/S]);if(i<m){const c=Q[i+1],n=Math.hypot(c[0]-b[0],c[1]-b[1])||1e-6,q=Math.min(R,n*.45),f=[b[0]+(c[0]-b[0])/n*q,b[1]+(c[1]-b[1])/n*q];for(let k=0;k<C;k++){const t=k/C,w=1-t;o.push([w*w*e[0]+2*w*t*b[0]+t*t*f[0],w*w*e[1]+2*w*t*b[1]+t*t*f[1]])}p=f}else o.push(e)}return o}
  function bandLoop(p,flat,A,B){const n=round(A,.1).length,G=new T.BufferGeometry,ix=[],pos=new Float32Array(n*24),uv=new Float32Array(n*16);G.setAttribute("position",new T.BufferAttribute(pos,3));G.setAttribute("uv",new T.BufferAttribute(uv,2));for(let i=0;i<n-1;i++)for(let f=0;f<4;f++){const a=i*8+f*2,b=a+8;ix.push(a,a+1,b+1,a,b+1,b)}G.setIndex(ix);
   const o=new T.Mesh(G,new T.MeshStandardMaterial({map:bandTex(),emissive:"#4d5200",emissiveIntensity:.7,roughness:.38,side:T.DoubleSide}));o.frustumCulled=false;o.castShadow=true;p.add(o);
-  const tip=new T.Mesh(new T.BoxGeometry(flat?.034:BW*2+.004,flat?BW*2+.004:.034,flat?.006:.034),new T.MeshStandardMaterial({color:"#ff5a1f",emissive:"#ff5a1f",emissiveIntensity:.9}));p.add(tip);o.tip=tip;
+  const tip=new T.Mesh(new T.BoxGeometry(flat?.034:(CFG.bw/2000)*2+.004,flat?(CFG.bw/2000)*2+.004:.034,flat?.006:.034),new T.MeshStandardMaterial({color:"#ff5a1f",emissive:"#ff5a1f",emissiveIntensity:.9}));p.add(tip);o.tip=tip;
   o.put=(u,k,a0,b0)=>{const a=[...A],b=[...B];a[0]=a[a.length-1]=a0;if(b0)b[0]=b[b.length-1]=b0;const a1=round(a,.1),b1=round(b,.012),q=[];
    
    for(let i=0;i<n;i++){const f=i/(n-1),t=sm(Math.min(1,Math.max(0,k*1.7-.7*f)));q.push([a1[i][0]+(b1[i][0]-a1[i][0])*t,a1[i][1]+(b1[i][1]-a1[i][1])*t])}
    const l=[0];for(let i=1;i<n;i++)l.push(l[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const Z=l[n-1]*u;let e=q[n-1];for(let i=0;i<n;i++){let c=q[i],s=l[i];if(s>=Z){const j=l.findIndex(x=>x>=Z),h=Math.max(1,j),t=(Z-l[h-1])/((l[h]-l[h-1])||1);c=[q[h-1][0]+(q[h][0]-q[h-1][0])*t,q[h-1][1]+(q[h][1]-q[h-1][1])*t];s=Z;e=c}const v=(s-Z)*10;
-    const g0=q[Math.max(0,i-1)],g1=q[Math.min(n-1,i+1)],gl=Math.hypot(g1[0]-g0[0],g1[1]-g0[1])||1,nx=-(g1[1]-g0[1])/gl*.0016,ny=(g1[0]-g0[0])/gl*.0016,K=[[-BW,1],[BW,1],[BW,1],[BW,-1],[BW,-1],[-BW,-1],[-BW,-1],[-BW,1]];
+    const g0=q[Math.max(0,i-1)],g1=q[Math.min(n-1,i+1)],gl=Math.hypot(g1[0]-g0[0],g1[1]-g0[1])||1,nx=-(g1[1]-g0[1])/gl*.0016,ny=(g1[0]-g0[0])/gl*.0016,K=[[-(CFG.bw/2000),1],[(CFG.bw/2000),1],[(CFG.bw/2000),1],[(CFG.bw/2000),-1],[(CFG.bw/2000),-1],[-(CFG.bw/2000),-1],[-(CFG.bw/2000),-1],[-(CFG.bw/2000),1]];
     for(let f=0;f<8;f++){const w=K[f][0],x=c[0]+nx*K[f][1],y=c[1]+ny*K[f][1],b=(i*8+f)*3;if(flat){pos[b]=x;pos[b+1]=w;pos[b+2]=y}else{pos[b]=w;pos[b+1]=y;pos[b+2]=x}uv[(i*8+f)*2]=f%2;uv[(i*8+f)*2+1]=v}}
    G.attributes.position.needsUpdate=G.attributes.uv.needsUpdate=true;G.computeVertexNormals();if(flat)tip.position.set(e[0],0,e[1]);else tip.position.set(0,e[1],e[0]);o.len=Z};return o}
  
