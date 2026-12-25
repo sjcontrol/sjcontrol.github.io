@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>밴딩기 시뮬레이터 | 에스제이제어</title>
-<meta name="description" content="밴딩기가 밴드를 보내고 조이고 붙이는 동작을 3D로 직접 돌려 보세요. 히터식과 마찰식을 비교해 볼 수 있습니다.">
+<meta name="description" content="밴딩기가 밴드를 보내고 조이고 붙이는 동작을 3D로 직접 돌려 보세요. 수평, 사이드, 오버헤드 밴딩기와 히터식, 마찰식을 골라 볼 수 있습니다.">
 <meta property="og:title" content="밴딩기 시뮬레이터 - 에스제이제어">
 <link rel="icon" href="logo_navy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@ label.i{display:flex;gap:6px;align-items:center}
 .note{font-size:12px;color:var(--sub);margin:8px 0 0}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#state{font-size:17px}#why{font-size:12px}}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.seg button{min-height:48px;font-size:17px;font-weight:700}.seg button[aria-pressed=true]{background:#1b62b5;border-color:#1b62b5;color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}#cBandF{font-weight:700;border-color:#d9480f;color:#b93c0b}#cBandF[aria-pressed=true]{background:#d9480f;color:#fff}.k3{grid-template-columns:repeat(3,1fr)}.seg button{min-height:48px;font-size:17px;font-weight:700}.seg button[aria-pressed=true]{background:#1b62b5;border-color:#1b62b5;color:#fff}
 #cmp td{white-space:normal}
 .sw{display:flex;gap:6px;margin-bottom:10px}.sw a{padding:9px 18px;border:1px solid #a7b3b6;border-radius:5px;background:#fff;color:#12305a;text-decoration:none;font-weight:600}.sw a[aria-current]{background:#12305a;color:#fff}
 .ask{display:block;text-align:center;background:#d9480f;color:#fff;font-size:24px;font-weight:700;line-height:1.3;padding:18px 16px;border-radius:6px;text-decoration:none;cursor:pointer}.ask:hover{background:#b93c0b}#sets+.ask{margin-top:18px}
@@ -51,25 +51,26 @@ label.i{display:flex;gap:6px;align-items:center}
 .cta{background:#12305a;color:#fff;padding:36px max(16px,calc((100vw - 1476px)/2));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:20px}
 .cta b{font-size:22px;font-weight:600}.cta p{margin:4px 0 0;color:#c9d6e6;font-size:16px}.cta a{background:#fff;color:#12305a;font-weight:600;font-size:17px;padding:13px 26px;border-radius:4px;text-decoration:none}.cta a:hover{background:#c9d6e6}
 @media(max-width:560px){.site{height:60px}.site .b{font-size:19px}#view{height:62vh;min-height:340px}#cams button{min-height:34px;padding:3px 9px;font-size:13px}}
+.sw{display:flex;gap:6px;margin-bottom:10px}.sw a{padding:9px 18px;border:1px solid #a7b3b6;border-radius:5px;background:#fff;color:#12305a;text-decoration:none;font-weight:600}.sw a[aria-current]{background:#12305a;color:#fff}
 </style>
 </head>
 <body><header class="site"><a class="b" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><a href="index.html">← 홈으로</a></header><main><nav class="sw" aria-label="시뮬레이터 고르기"><a href="simulator.html">랩핑기</a><a href="banding.html" aria-current="page">밴딩기</a></nav>
 <div class="top"><h1>밴딩기 시뮬레이터</h1>
  <button id="bRun">자동 운전</button><button id="bStop">정지</button><button id="bReset">처음부터</button>
  <label class="i">빠르기 <select id="speed"><option value=".3">느리게</option><option value="1" selected>실제 속도</option><option value="3">3배</option><option value="8">8배</option></select></label></div>
+<div class="seg k3" id="kind"><button data-k="h">수평</button><button data-k="s">사이드</button><button data-k="o">오버헤드</button></div>
 <div class="seg" id="type"><button data-t="heat">히터식</button><button data-t="fric">마찰식</button></div>
 <div class="grid">
 <div class="col">
  <div id="view"><div id="hud"><div id="state" aria-live="polite"></div><div id="why"></div><div id="alarm" role="alert"></div></div>
-  <div id="cams"><button data-c="all">전체</button><button data-c="head">해드</button><button data-c="back">뒤에서</button><button data-c="top">위에서</button></div></div>
+  <div id="cams"><button data-c="band" id="cBandF" aria-pressed="false">밴드 따라가기</button><button data-c="all">전체</button><button data-c="head">해드</button><button data-c="arch" id="cArch">하부 아치</button><button data-c="back">뒤에서</button><button data-c="top">위에서</button></div></div>
  <a class="ask" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1">밴딩기 견적 요청</a>
  <section class="p"><h2>한 줄 묶는 순서</h2><div id="steps"></div></section>
- <section class="p nums"><div><b id="nT"></b>지금 장력</div><div><b id="nY"></b>아치 높이</div><div><b id="nB"></b>묶은 줄</div><div><b id="nLine"></b>한 줄 (아치 이동 포함)</div><div><b id="nCyc"></b>파레트 1개</div><div><b id="nUse"></b>파레트 1개 밴드 사용량 (둘레에 겹침 10cm 더함)</div><div><b id="nCnt"></b>완료</div></section>
+ <section class="p nums"><div><b id="nT"></b>지금 장력</div><div><b id="nY"></b><span id="nYl"></span></div><div><b id="nB"></b>묶은 줄</div><div><b id="nLine"></b>한 줄 (아치 이동 포함)</div><div><b id="nCyc"></b>파레트 1개</div><div><b id="nUse"></b>파레트 1개 밴드 사용량 (둘레에 겹침 10cm 더함)</div><div><b id="nCnt"></b>완료</div></section>
  <section class="p"><h2>히터식과 마찰식 비교 (시간은 지금 설정으로 계산)</h2><div class="tw"><table id="cmp"></table></div></section>
 </div>
 <div class="col">
  <section class="p"><h2>설정</h2>
-  <label class="sel">밴드<select id="mat"><option value="pp">PP 밴드</option><option value="pet">PET 밴드 (마찰식만)</option></select></label>
   <label class="sel">적재물<select id="load"><option value="box">박스</option><option value="bag">포대</option><option value="block">벽돌 · 블록</option><option value="drum">드럼</option></select></label>
   <div id="sets"></div></section>
  <section class="p"><h2>고장 만들기</h2><div class="top" style="margin:0"><button id="bJam"></button><button id="bEmpty"></button><button id="bBad"></button></div></section>
@@ -82,23 +83,29 @@ label.i{display:flex;gap:6px;align-items:center}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
-const CFG={type:"heat",mat:"pp",load:"box"};
+const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["at","하부 아치 이동 시간","초",.5,4,.1,1.5],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
+const CFG={kind:"h",type:"heat",load:"box"};
 
 
-const PER=6.18,DIST=2.4,RETRY=3;
+const DIST=2.4,RETRY=3;
+
+const PER=c=>c.kind==="h"?6.18:2*(1.56+c.H/1000+.1),GIRTH=c=>c.kind==="h"?2*(c.L+c.W)/1000:2*(c.W+c.H-110)/1000;
+
+const stopX=(c,i)=>c.kind==="h"?0:c.L/1000*((Math.min(i,c.nb-1)+.5)/c.nb-.5);
 const LOAD={box:[1100,1100,1650],bag:[1100,1100,1400],block:[1000,1000,1150],drum:[1150,1150,1050]};
 const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 const bandHome=c=>Math.max(c.H/1000+.25,1.9),bandY=(c,i)=>.15+(c.H/1000-.15)*(1-(i+.5)/c.nb);
 
 const SEQ={heat:["FEED","G1","FWD","REV","TEN","G2","HEAT","PRESS","COOL","OPEN","BACK"],fric:["FEED","G1","FWD","REV","TEN","CUT","VIB","COOL","OPEN","BACK"]};
-const TMAX={heat:{pp:70},fric:{pp:120,pet:150}};
-const ten=c=>Math.min(c.tk,TMAX[c.type][c.mat]);
-function dur(c,p){const slack=PER-2*(c.L+c.W)/1000;switch(p){case"FEED":return PER/c.fv+.4;case"G1":return .3;case"FWD":return 1.2;case"REV":return slack/c.fv+.2;case"TEN":return .4+ten(c)/40;case"G2":return .3;case"HEAT":return .35+c.hm;case"PRESS":return .4;case"CUT":return .5;case"VIB":return c.vt;case"COOL":return c.type==="heat"?c.hc:c.vc;case"OPEN":return .6;case"BACK":return 1.2;case"MISS":return PER/c.fv*.7+.3}}
+const TMAX={heat:70,fric:150};
+const ten=c=>Math.min(c.tk,TMAX[c.type]);
+function dur(c,p){const slack=Math.max(.1,PER(c)-GIRTH(c));switch(p){case"ARCH":case"ARCR":return c.at;case"FEED":return PER(c)/c.fv+.4;case"G1":return .3;case"FWD":return 1.2;case"REV":return slack/c.fv+.2;case"TEN":return .4+ten(c)/40;case"G2":return .3;case"HEAT":return .35+c.hm;case"PRESS":return .4;case"CUT":return .5;case"VIB":return c.vt;case"COOL":return c.type==="heat"?c.hc:c.vc;case"OPEN":return .6;case"BACK":return 1.2;case"MISS":return PER(c)/c.fv*.7+.3}}
 class Load{constructor(n=false){this.b=0;this.none=n;this.ver=0}}
 class Strap{
- constructor(c){this.c=c;this.q=[new Load,new Load,new Load(true),new Load(true)];this.p=0;this.st="ARCH";this.t=0;this.time=0;this.by=bandHome(c);this.am=0;this.cnt=0;this.miss=0;this.jam=false;this.empty=false;this.bad=false;this.alarm="";this.cam=0;this.roll=0;this.trol=0;this.used=0;this.lines=0;this.sum={};this.last=null;this.tried=0;this.lt=0;this.lastLine=0;this.onlog=()=>{};this.io={};this.sense()}
- get u(){return this.st==="IN"||this.st==="ARCH"?0:Math.min(1,this.t/dur(this.c,this.st))}
+ constructor(c){this.c=c;this.q=[new Load,new Load,new Load(true),new Load(true)];this.px=stopX(c,0);this.st="ARCH";this.t=0;this.time=0;this.by=bandHome(c);this.am=0;this.cnt=0;this.miss=0;this.jam=false;this.empty=false;this.bad=false;this.alarm="";this.cam=0;this.roll=0;this.trol=0;this.used=0;this.lines=0;this.sum={};this.last=null;this.tried=0;this.lt=0;this.lastLine=0;this.onlog=()=>{};this.io={};this.sense()}
+ 
+ get la(){return this.c.kind==="h"||this.st==="IN"||this.st==="STEP"?0:this.st==="ARCH"?sm(this.u):this.st==="ARCR"?1-sm(this.u):1}
+ get u(){return this.st==="IN"||this.st==="STEP"||this.st==="ARCH"&&this.c.kind==="h"?0:Math.min(1,this.t/dur(this.c,this.st))}
  
  at(p,a=0,b=1){const s=SEQ[this.c.type],i=s.indexOf(this.st),j=s.indexOf(p);if(i<0||j<0)return 0;return i>j?1:i<j?0:sm((this.u-a)/(b-a))}
  
@@ -113,19 +120,22 @@ class Strap{
  clear(){if(this.jam||this.empty||this.bad)return false;this.alarm="";this.miss=0;return true}
  tick(dt){const c=this.c;this.time+=dt;if(this.alarm){this.sense();return}
   const L=this.q[1],S=SEQ[c.type],st=this.st;this.t+=dt;this.am=0;this.sum[st]=(this.sum[st]||0)+dt;
-  if(st==="IN"){this.p+=c.cv/60*dt/DIST;if(this.p>=1){this.p=0;this.q=[new Load,this.q[0],this.q[1],this.q[2]];this.last=this.sum;this.sum={};this.lt=0;this.go("ARCH")}}
+  if(st==="IN"){this.px+=c.cv/60*dt;if(this.px>=DIST+stopX(c,0)){this.px=stopX(c,0);this.q=[new Load,this.q[0],this.q[1],this.q[2]];this.last=this.sum;this.sum={};this.lt=0;this.go("ARCH")}}
+  else if(st==="STEP"){this.lt+=dt;const x=stopX(c,L.b);this.px+=c.cv/60*dt;if(this.px>=x){this.px=x;this.go("ARCH")}}
+  else if(st==="ARCH"&&c.kind!=="h"){this.lt+=dt;if(this.t>=c.at){if(this.empty)this.fail("밴드 떨어짐");else this.go("FEED")}}
+  else if(st==="ARCR"){this.lt+=dt;if(this.t>=c.at){if(L.b>=c.nb){this.cnt++;this.onlog(this.cnt+"번째 파레트 완료");this.go("IN")}else this.go("STEP")}}
   else if(st==="ARCH"){this.lt+=dt;const y=L.b<c.nb?bandY(c,L.b):bandHome(c),d=y-this.by,m=c.av/60*dt;if(Math.abs(d)>m){this.by+=Math.sign(d)*m;this.am=Math.sign(d)}else{this.by=y;if(L.b>=c.nb){this.cnt++;this.onlog(this.cnt+"번째 파레트 완료");this.go("IN")}else if(this.empty)this.fail("밴드 떨어짐");else this.go("FEED")}}
   else{this.lt+=dt;const D=dur(c,st),v=c.fv*dt;
    if(st==="FEED")this.roll+=v;if(st==="REV"||st==="MISS")this.roll-=v;if(st==="TEN")this.trol+=dt;
    if(["G1","G2","CUT","HEAT","PRESS","OPEN"].includes(st))this.cam+=dt/D*(c.type==="heat"?[0,60,45,75,60,120][["","G1","G2","HEAT","PRESS","OPEN"].indexOf(st)]:{G1:90,CUT:110,OPEN:160}[st]);
    if(st==="FEED"&&this.jam&&this.t>D*.75){this.miss++;this.onlog("밴드가 끝까지 안 들어옴, 되감고 다시 ("+this.miss+"번째)","bad");this.go("MISS")}
    else if(this.t>=D){
-    if(st==="MISS"){if(this.miss>RETRY){this.go("ARCH");this.fail("밴드 송출 불량: "+RETRY+"번 다시 해도 안 들어옴")}else this.go("FEED")}
-    else if(st==="BACK"){this.cam=0;this.lastLine=this.lt;this.lt=0;this.go("ARCH");if(this.tried){this.tried=0;this.fail(c.type==="heat"?"이음 떨어짐: 히터가 식어 있음":"이음 떨어짐: 실링 모터가 안 돎")}}
-    else{if(st==="FEED")this.miss=0;if(st==="OPEN"){this.used+=2*(c.L+c.W)/1000+.1;if(this.bad)this.tried=1;else{L.b++;L.ver++;this.lines++}}this.go(S[S.indexOf(st)+1])}}}
+    if(st==="MISS"){if(this.miss>RETRY){this.go(c.kind==="h"?"ARCH":"FEED");this.fail("밴드 송출 불량: "+RETRY+"번 다시 해도 안 들어옴")}else this.go("FEED")}
+    else if(st==="BACK"){this.cam=0;this.lastLine=this.lt;this.lt=0;this.go(c.kind==="h"?"ARCH":this.tried?"FEED":"ARCR");if(this.tried){this.tried=0;this.fail(c.type==="heat"?"이음 떨어짐: 히터가 식어 있음":"이음 떨어짐: 실링 모터가 안 돎")}}
+    else{if(st==="FEED")this.miss=0;if(st==="OPEN"){this.used+=GIRTH(c)+.1;if(this.bad)this.tried=1;else{L.b++;L.ver++;this.lines++}}this.go(S[S.indexOf(st)+1])}}}
   this.sense()}
  sense(){const p=this.pose,st=this.st,f=c=>c.includes(st)&&!this.alarm,fr=this.c.type==="fric";this.io={
-  prod:st!=="IN",home:this.cam===0,ds:this.am<0,us:this.am>0,au:this.by>=bandHome(this.c)-.003,adn:st!=="IN"&&st!=="ARCH",pul:!!this.am&&Math.floor(this.by/.02)%2===0,
+  prod:st!=="IN",conv:f(["IN","STEP"]),af:this.la>.98,ab:this.la<.02,amf:f(["ARCH"]),amr:f(["ARCR"]),home:this.cam===0,ds:this.am<0,us:this.am>0,au:this.by>=bandHome(this.c)-.003,adn:st!=="IN"&&st!=="ARCH",pul:!!this.am&&Math.floor(this.by/.02)%2===0,
   feed:f(["FEED"]),rev:f(["REV","MISS"]),tip:p.tip>.95&&p.rel<.5,miss:this.miss>0,c1:f(["G1","FWD","REV","TEN"]),c2:st==="BACK"||this.cam===0,cam:f(["G1","G2","CUT","HEAT","PRESS","OPEN"]),
   hf:p.fwd>.98,hb:p.fwd<.02,mf:f(["FWD"]),mb:f(["BACK"])&&this.u<.85,pf:p.push>.98,pb:p.push<.02,ps:p.push>.5,heat:!fr&&!this.bad,ht:p.ht>.9,
   sqa:f(["FWD","REV","TEN"]),sqb:f(["VIB","COOL"]),sqc:f(["OPEN"]),rc:p.rev>=1&&p.rel<1,touch:p.fwd>.98,ten:f(["TEN"]),vib:f(["VIB"])&&!this.bad,al:!!this.alarm}}
@@ -133,32 +143,35 @@ class Strap{
 function measure(c){const w=new Strap({...c});let t0=0;for(let i=0;i<60000;i++){w.tick(.02);if(w.cnt===1&&!t0)t0=w.time;if(w.cnt===2)return{cyc:w.time-t0,line:SEQ[c.type].reduce((a,p)=>a+dur(c,p),0)}}return{cyc:NaN,line:NaN}}
 
 let sim=new Strap(CFG),running=false;
-const NM={heat:"히터식",fric:"마찰식"},heat=()=>CFG.type==="heat";
+const heat=()=>CFG.type==="heat",KN={h:"수평",s:"사이드",o:"오버헤드"},K=(h,s,o)=>({h,s,o})[CFG.kind];
 function log(m,k=""){const d=document.createElement("div");d.className=k;d.textContent=sim.time.toFixed(0)+"초  "+m;$("log").prepend(d);while($("log").children.length>60)$("log").lastChild.remove()}
-const TXT={IN:["파레트 넘기기","다 묶은 파레트를 내보내고 다음 파레트를 넣습니다."],ARCH:["아치 이동","아치가 묶을 높이로 움직입니다."],FEED:["밴드 송출","송출 모터가 밴드를 아치 안으로 한 바퀴 보냅니다. 끝이 해드로 돌아오면 끝 감지 센서가 켜집니다."],MISS:["밴드 되감고 다시 송출","끝 감지 센서가 안 켜져서 밴드를 되감았다가 다시 보냅니다."],G1:["1차 그립","오른쪽 그립이 밴드 끝을 뭅니다. 아래 겹은 물지 않아 계속 움직일 수 있습니다."],FWD:["해드 전진","해드가 제품에 닿을 때까지 나갑니다."],REV:["밴드 되감기","송출 모터가 거꾸로 돌아 남은 밴드를 당겨 제품에 붙입니다."],TEN:["밴드 조이기",()=>heat()?"2차로 세게 당겨 설정한 장력까지 조입니다.":"장력 모터가 설정한 장력까지 조입니다."],G2:["2차 그립","왼쪽 그립이 조인 밴드를 물어 풀리지 않게 잡습니다."],HEAT:["히터 삽입 · 커팅","두 겹 사이로 히터가 들어가 밴드 겉면을 녹이고, 칼이 아래 겹을 자릅니다."],PRESS:["눌러 붙이기","히터가 빠지자마자 누름판이 녹은 두 겹을 눌러 붙입니다."],CUT:["누름 · 커팅","누름판이 두 겹을 누르고, 칼이 아래 겹을 자릅니다."],VIB:["마찰 접합","실링 모터가 누름판을 아주 빠르게 흔듭니다. 두 겹이 비벼지는 열로 녹아 붙습니다."],COOL:["식힘","누른 채로 기다려 붙은 자리를 굳힙니다."],OPEN:["열림","그립과 누름판이 풀리고 받침판이 빠지면서 밴드가 제품에 붙습니다."],BACK:["해드 후진","해드와 반대편 누름이 물러납니다."]};
+const TXT={IN:["파레트 넘기기","다 묶은 파레트를 내보내고 다음 파레트를 넣습니다."],STEP:["다음 줄 자리로","컨베이어가 파레트를 다음 줄 자리로 옮깁니다."],ARCR:["하부 아치 후진","하부 아치가 파레트 밑에서 빠집니다."],ARCH:[()=>K("아치 이동","하부 아치 전진","하부 아치 전진"),()=>K("아치가 묶을 높이로 움직입니다.","하부 아치가 파레트 밑으로 들어가 밴드 길을 이어 줍니다.","하부 아치가 파레트 밑으로 들어가 밴드 길을 이어 줍니다.")],FEED:["밴드 송출","송출 모터가 밴드를 아치 안으로 한 바퀴 보냅니다. 끝이 해드로 돌아오면 끝 감지 센서가 켜집니다."],MISS:["밴드 되감고 다시 송출","끝 감지 센서가 안 켜져서 밴드를 되감았다가 다시 보냅니다."],G1:["1차 그립","오른쪽 그립이 밴드 끝을 뭅니다. 아래 겹은 물지 않아 계속 움직일 수 있습니다."],FWD:[()=>K("해드 전진","몸체 전진","해드 하강"),()=>K("해드가 제품에 닿을 때까지 나갑니다.","해드가 달린 몸체가 제품에 닿을 때까지 나갑니다.","해드가 제품 윗면에 닿을 때까지 내려옵니다.")],REV:["밴드 되감기","송출 모터가 거꾸로 돌아 남은 밴드를 당겨 제품에 붙입니다."],TEN:["밴드 조이기",()=>heat()?"2차로 세게 당겨 설정한 장력까지 조입니다.":"장력 모터가 설정한 장력까지 조입니다."],G2:["2차 그립","왼쪽 그립이 조인 밴드를 물어 풀리지 않게 잡습니다."],HEAT:["히터 삽입 · 커팅","두 겹 사이로 히터가 들어가 밴드 겉면을 녹이고, 칼이 아래 겹을 자릅니다."],PRESS:["눌러 붙이기","히터가 빠지자마자 누름판이 녹은 두 겹을 눌러 붙입니다."],CUT:["누름 · 커팅","누름판이 두 겹을 누르고, 칼이 아래 겹을 자릅니다."],VIB:["마찰 접합","실링 모터가 누름판을 아주 빠르게 흔듭니다. 두 겹이 비벼지는 열로 녹아 붙습니다."],COOL:["식힘","누른 채로 기다려 붙은 자리를 굳힙니다."],OPEN:["열림","그립과 누름판이 풀리고 받침판이 빠지면서 밴드가 제품에 붙습니다."],BACK:[()=>K("해드 후진","몸체 후진","해드 상승"),()=>K("해드와 반대편 누름이 물러납니다.","몸체와 상부 누름이 물러납니다.","해드가 올라갑니다.")]};
 const tx=(k,i)=>{const v=TXT[k][i];return typeof v==="function"?v():v};
-const IOA=[["prod","제품 감지"],["au","아치 상한"],["pul","아치 높이 펄스"],["ds","아치 하강"],["us","아치 상승"],["pf","반대편 누름 전진 끝"],["ps","반대편 누름 전진"],["hf","해드 전진 끝"],["hb","해드 후진 끝"],["mf","해드 전진"],["mb","해드 후진"],["tip","밴드 끝 감지"],["miss","밴드 송출 불량"],["feed","밴드 송출"],["rev","밴드 되감기"],["home","캠 원점"],["cam","캠 모터"]];
-const IOH=[["c1","캠 센서 1 (후진 구간)"],["c2","캠 센서 2 (송출 구간)"],["heat","히터 온도 도달"],["ht","히터 삽입"]],IOF=[["sqa","캠 A점 (되감기)"],["sqb","캠 B점 (접합)"],["sqc","캠 C점 (열림)"],["rc","되감기 완료"],["touch","제품 닿음"],["ten","장력 모터"],["vib","실링 모터"]];
-let LED=[];function leds(){$("leds").innerHTML="";LED=[...IOA,...(heat()?IOH:IOF),["al","경광등 (알람)"]].map(([k,n])=>{const d=document.createElement("div");d.className="led";d.innerHTML="<i></i>"+n;$("leds").append(d);return[k,d]});$("steps").innerHTML="";STP=SEQ[CFG.type].map((k,i)=>{const d=document.createElement("div");d.className="stp";d.innerHTML=`<b>${i+1}</b> ${tx(k,0)} <span></span>`;$("steps").append(d);return[k,d]});times()}
+const IOK={h:[["au","아치 상한"],["pul","아치 높이 펄스"],["ds","아치 하강"],["us","아치 상승"],["pf","반대편 누름 전진 끝"],["ps","반대편 누름 전진"],["hf","해드 전진 끝"],["hb","해드 후진 끝"],["mf","해드 전진"],["mb","해드 후진"]],s:[["af","아치 전진 끝"],["ab","아치 후진 끝"],["amf","아치 전진"],["amr","아치 후진"],["hf","제품 닿음"],["hb","몸체 후진 끝"],["mf","몸체 전진"],["mb","몸체 후진"],["ps","상부 누름"]],o:[["af","아치 전진 끝"],["ab","아치 후진 끝"],["amf","아치 전진"],["amr","아치 후진"],["hf","제품 닿음"],["hb","해드 상승 끝"],["mf","해드 하강"],["mb","해드 상승"]]};
+const IOA=[["prod","제품 감지"],["conv","컨베이어"],["tip","밴드 끝 감지"],["miss","밴드 송출 불량"],["feed","밴드 송출"],["rev","밴드 되감기"],["home","캠 원점"],["cam","캠 모터"]];
+const IOH=[["c1","캠 센서 1 (후진 구간)"],["c2","캠 센서 2 (송출 구간)"],["heat","히터 온도 도달"],["ht","히터 삽입"]],IOF=[["sqa","캠 A점 (되감기)"],["sqb","캠 B점 (접합)"],["sqc","캠 C점 (열림)"],["rc","되감기 완료"],["ten","장력 모터"],["vib","실링 모터"]];
+let LED=[];function leds(){$("leds").innerHTML="";LED=[...IOA,...IOK[CFG.kind],...(heat()?IOH:IOF),["al","경광등 (알람)"]].map(([k,n])=>{const d=document.createElement("div");d.className="led";d.innerHTML="<i></i>"+n;$("leds").append(d);return[k,d]});$("steps").innerHTML="";STP=(CFG.kind==="h"?SEQ[CFG.type]:["ARCH",...SEQ[CFG.type],"ARCR"]).map((k,i)=>{const d=document.createElement("div");d.className="stp";d.innerHTML=`<b>${i+1}</b> ${tx(k,0)} <span></span>`;$("steps").append(d);return[k,d]});times()}
 let STP=[];function times(){STP.forEach(([k,d])=>d.lastChild.textContent=dur(CFG,k).toFixed(1)+"초")}
 let build=()=>{};
 function reset(){sim=new Strap(CFG);sim.onlog=log;faultBtns();leds();build()}
 let cmpT=0;const later=()=>{clearTimeout(cmpT);cmpT=setTimeout(compare,200)};
-DEF.forEach(([k,n,u,a,b,s,d])=>{const l=document.createElement("label");l.className="set";l.innerHTML=`<span>${n}</span><output></output><input type="range" id="s_${k}" min="${a}" max="${b}" step="${s}" value="${d}">`;const i=l.children[2],f=()=>{CFG[k]=+i.value;l.children[1].textContent=(k==="tk"?ten(CFG):i.value)+" "+u+(k==="tk"&&ten(CFG)<CFG.tk?" (최대)":"")};
+DEF.forEach(([k,n,u,a,b,s,d])=>{const l=document.createElement("label");l.className="set";l.innerHTML=`<span>${n}</span><output></output><input type="range" id="s_${k}" min="${a}" max="${b}" step="${s}" value="${d}">`;const i=l.children[2],f=()=>{CFG[k]=+i.value;l.children[1].textContent=(k==="tk"?ten(CFG):i.value)+" "+u+(k!=="tk"?"":ten(CFG)<CFG.tk?" (최대)":!heat()&&CFG.tk>120?" (PET만)":"")};
  i.oninput=()=>{f();times();later()};i.show=f;if("LWH".includes(k)||k==="nb")i.onchange=reset;f();$("sets").append(l)});
-function avail(){const h=heat();if(h)CFG.mat="pp";$("mat").value=CFG.mat;$("mat").options[1].disabled=h;for(const[k,v]of[["hm",h],["hc",h],["vt",!h],["vc",!h]])$("s_"+k).closest("label").style.display=v?"":"none";$("s_tk").show()}
+function avail(){const h=heat();for(const[k,v]of[["av",CFG.kind==="h"],["at",CFG.kind!=="h"],["hm",h],["hc",h],["vt",!h],["vc",!h]])$("s_"+k).closest("label").style.display=v?"":"none";$("s_tk").show()}
 $("load").onchange=()=>{CFG.load=$("load").value;["L","W","H"].forEach((k,i)=>{const e=$("s_"+k);e.value=LOAD[CFG.load][i];e.oninput()});reset()};
 function setType(t){CFG.type=t;document.querySelectorAll("#type button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));avail();reset();later()}
-$("type").onclick=e=>{const t=e.target.dataset.t;if(t&&t!==CFG.type)setType(t)};$("mat").onchange=()=>{CFG.mat=$("mat").value;avail();reset();later()};
+$("type").onclick=e=>{const t=e.target.dataset.t;if(t&&t!==CFG.type)setType(t)};
+function setKind(k){CFG.kind=k;document.querySelectorAll("#kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("nYl").textContent=K("아치 높이","하부 아치","하부 아치");$("cArch").style.display=k==="h"?"none":"";avail();reset();later();if(window.CAM)CAM($("cBandF").getAttribute("aria-pressed")==="true"?"band":"all")}
+$("kind").onclick=e=>{const k=e.target.dataset.k;if(k&&k!==CFG.kind)setKind(k)};
 $("bRun").onclick=()=>{if(sim.alarm){if(!sim.clear()){log("고장을 먼저 풀어야 합니다","bad");return}log("알람 해제, 이어서 운전")}running=true};
 $("bStop").onclick=()=>{running=false};$("bReset").onclick=()=>{running=false;reset()};
 function faultBtns(){$("bJam").textContent=sim.jam?"걸린 밴드 빼기":"밴드 걸림";$("bEmpty").textContent=sim.empty?"새 밴드 걸기":"밴드 떨어짐";$("bBad").textContent=heat()?(sim.bad?"히터 고치기":"히터 고장"):(sim.bad?"실링 모터 고치기":"실링 모터 고장")}
 [["bJam","jam"],["bEmpty","empty"],["bBad","bad"]].forEach(([b,k])=>$(b).onclick=()=>{sim[k]=!sim[k];faultBtns()});
-function compare(){const r={};for(const t of["heat","fric"])r[t]=measure({...CFG,type:t,mat:t==="heat"?"pp":CFG.mat});const row=(n,a,b)=>`<tr><th scope="row">${n}</th><td class="${heat()?"on":""}">${a}</td><td class="${heat()?"":"on"}">${b}</td></tr>`;
- $("cmp").innerHTML=`<thead><tr><th></th><th scope="col">히터식</th><th scope="col">마찰식</th></tr></thead><tbody>`+row("붙이는 방법","달군 히터로 녹여서 누름","빠르게 비벼 생기는 열")+row("쓰는 밴드","PP","PP, PET")+row("최대 장력 (참고값)","70kg","PP 120kg, PET 150kg")+row("예열","필요","필요 없음")+row("한 줄 묶는 시간",r.heat.line.toFixed(1)+"초",r.fric.line.toFixed(1)+"초")+row("시간당 파레트",(3600/r.heat.cyc).toFixed(0)+"개",(3600/r.fric.cyc).toFixed(0)+"개")+"</tbody>"}
-function ui(){const c=CFG,s=sim,p=s.pose,L=s.q[1];$("state").textContent=!running&&s.time===0?"자동 운전을 누르면 시작합니다":(running?"":"멈춤: ")+tx(s.st,0);$("why").textContent=(["IN","ARCH"].includes(s.st)?"":Math.min(L.b+1,c.nb)+"번째 줄: ")+tx(s.st,1);$("alarm").style.display=s.alarm?"block":"none";$("alarm").textContent=s.alarm+(s.jam||s.empty||s.bad?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
- $("nT").textContent=Math.round(tkg(s))+"kg";$("nY").textContent=Math.round(s.by*1000)+"mm";$("nB").textContent=(s.st==="IN"?c.nb:L.b)+" / "+c.nb+"줄";$("nLine").textContent=s.lastLine?s.lastLine.toFixed(1)+"초":"첫 줄 중";
- const b=s.last,t=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=t&&s.cnt>1?t.toFixed(0)+"초 · "+(3600/t).toFixed(0)+"개/h":"첫 파레트 중";$("nUse").textContent=((2*(c.L+c.W)/1000+.1)*c.nb).toFixed(1)+"m";$("nCnt").textContent=s.cnt+"개";
+function compare(){const r={};for(const t of["heat","fric"]){r[t]=measure({...CFG,type:t});for(const k in KN)r[t][k]=(3600/measure({...CFG,type:t,kind:k}).cyc).toFixed(0)+"개"}const row=(n,a,b)=>`<tr><th scope="row">${n}</th><td class="${heat()?"on":""}">${a}</td><td class="${heat()?"":"on"}">${b}</td></tr>`;
+ $("cmp").innerHTML=`<thead><tr><th></th><th scope="col">히터식</th><th scope="col">마찰식</th></tr></thead><tbody>`+row("붙이는 방법","달군 히터로 녹여서 누름","빠르게 비벼 생기는 열")+row("쓰는 밴드","PP","PP, PET")+row("최대 장력 (참고값)","70kg","PP 120kg, PET 150kg")+row("예열","필요","필요 없음")+row("한 줄 묶는 시간",r.heat.line.toFixed(1)+"초",r.fric.line.toFixed(1)+"초")+Object.keys(KN).map(k=>row(KN[k]+" 시간당 파레트"+(k===CFG.kind?" (지금)":""),r.heat[k],r.fric[k])).join("")+"</tbody>"}
+function ui(){const c=CFG,s=sim,p=s.pose,L=s.q[1];$("state").textContent=!running&&s.time===0?"자동 운전을 누르면 시작합니다":(running?"":"멈춤: ")+tx(s.st,0);$("why").textContent=(["IN","ARCH","ARCR","STEP"].includes(s.st)?"":Math.min(L.b+1,c.nb)+"번째 줄: ")+tx(s.st,1)+(["FEED","MISS"].includes(s.st)?" (나간 밴드 "+(PER(c)*(s.st==="FEED"?s.u:.75*(1-s.u))).toFixed(1)+" / "+PER(c).toFixed(1)+"m)":s.st==="REV"?" (되감은 밴드 "+(p.rev*Math.max(.1,PER(c)-GIRTH(c))).toFixed(2)+"m)":"");$("alarm").style.display=s.alarm?"block":"none";$("alarm").textContent=s.alarm+(s.jam||s.empty||s.bad?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
+ $("nT").textContent=Math.round(tkg(s))+"kg";$("nY").textContent=c.kind==="h"?Math.round(s.by*1000)+"mm":s.la>.98?"파레트 밑":s.la<.02?"뒤로 빠짐":"움직이는 중";$("nB").textContent=(s.st==="IN"?c.nb:L.b)+" / "+c.nb+"줄";$("nLine").textContent=s.lastLine?s.lastLine.toFixed(1)+"초":"첫 줄 중";
+ const b=s.last,t=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=t&&s.cnt>1?t.toFixed(0)+"초 · "+(3600/t).toFixed(0)+"개/h":"첫 파레트 중";$("nUse").textContent=((GIRTH(c)+.1)*c.nb).toFixed(1)+"m";$("nCnt").textContent=s.cnt+"개";
  LED.forEach(([k,d])=>d.classList.toggle("on",!!s.io[k]));STP.forEach(([k,d])=>d.classList.toggle("on",k===s.st||s.st==="MISS"&&k==="FEED"))}
 
 function tkg(s){const p=s.pose;return p.rel?0:p.rev*5+p.ten*(ten(CFG)-5)}
@@ -213,32 +226,102 @@ else (()=>{
   const cs=bx(.42,.24,.34,f,b,-.25,1.02,.02);cs.rotation.x=-.35;const sc2=bx(.2,.11,.006,mat.black,b,-.3,1.05,.196,false);sc2.rotation.x=-.35;cy(.017,.03,mat.red,b,-.12,1.0,.21,"z");
   const tor=add(new T.TorusGeometry(.2,.085,16,40),mat.black,b,.27,1.2,0);cy(.13,.1,mat.black,b,.27,1.2,0,"z");cy(.205,.12,BAND,b,.27,1.2,0,"z");tor.scale.z=1.1;P.reel=tor;P.blamp=["#19b45b","#ffb51c","#ff3b2b"].map((q,i)=>cy(.022,.05,new T.MeshStandardMaterial({color:q,emissive:q,emissiveIntensity:0}),b,-.45,1.36-(2-i)*-.055,-.1));cy(.01,.45,mat.steel,b,-.45,1.12,-.1);
   add(new T.TubeGeometry(new T.CatmullRomCurve3([[-.95,.12,-1.6],[-.85,.03,-1.45],[-.8,.05,-1.55],[-.66,.2,-1.62]].map(e=>new T.Vector3(...e))),30,.022,8),mat.black,g);return g}
- class Pal{constructor(p){const c=CFG,hx=c.L/2000,hz=c.W/2000,H=c.H/1000;this.g=new T.Group;p.add(this.g);
-   for(let i=0;i<7;i++)bx(c.L/7000*.82,.02,c.W/1000,mat.wood,this.g,-hx+(i+.5)*c.L/7000,.13,0);for(const z of[-1,0,1])bx(c.L/1000,.02,.1,mat.wood,this.g,0,.01,z*(hz-.05));for(const x of[-1,0,1])for(const z of[-1,0,1])bx(.1,.1,.1,mat.wood,this.g,x*(hx-.05),.07,z*(hz-.05));
-   if(c.load==="box"){const n=Math.max(2,Math.round((H-.15)/.3)),h=(H-.15)/n;for(let k=0;k<n;k++){const a=k%2?3:2,b=k%2?2:3;for(let i=0;i<a;i++)for(let j=0;j<b;j++){const w=c.L/1000/a,d=c.W/1000/b;bx(w-.006,h-.004,d-.006,bm[(i+j*2+k)%3],this.g,-hx+(i+.5)*w,.15+(k+.5)*h,-hz+(j+.5)*d)}}}else stack(this.g,c,hx,hz,H);
-   this.bd=[];for(let i=0;i<c.nb;i++){const b=new T.Group,y=bandY(c,i);this.g.add(b);ring(b,hx+.004,hz+.004,y,.016,CR(),BAND2);bx(.05,.018,.003,BAND,b,0,y,-(hz+.0055),false);this.bd.push(b)}}
-  set(L){this.bd.forEach((b,i)=>b.visible=i<L.b)}}
- function conveyor(p,x0,x1){const L=x1-x0,m=(x0+x1)/2;for(const s of[-1,1]){bx(L,.14,.05,mat.blue,p,m,CT-.06,s*.68);for(let x=x0+.2;x<x1;x+=1.1)bx(.07,CT-.13,.07,mat.dark,p,x,(CT-.13)/2,s*.66)}for(let x=x0+.08;x<x1-.03;x+=.125)cy(.036,1.3,mat.steel,p,x,CT-.037,0,"z");bx(.3,.2,.2,mat.dark,p,m,.24,.45);cy(.08,.26,mat.blue,p,m+.25,.24,.45,"x")}
- build=()=>{if(root){sc.remove(root);root.traverse(o=>o.geometry&&o.geometry.dispose())}root=new T.Group;sc.add(root);P={};const q=CFG.mat==="pet"?"#1f9d55":"#d6e21a";BAND.color.set(q);BAND2.color.set(q);
-  conveyor(root,-4.2,6);strapper(root,0);P.loop.material.color.set(q);slots=[0,1,2,3].map(()=>new Pal(root));if(lw)draw3()};
+
  
- const vw={all:[.95,1.2,6.6,.1,1.35,-.2],head:[.35,.62,2.1,0,1.2,-.85,1],back:[-1.0,1.1,4.6,0,1.3,-.6],top:[1.57,.12,6.2,0,1,-.2]};let o=[...vw.all],to=[...vw.all],lw=0,lh=0;
- $("cams").onclick=e=>{const k=e.target.dataset.c;if(k)to=[...vw[k]]};
+ const SHY=c=>Math.max(.42,Math.min(.55,c.H/2000));
+ class Pal{constructor(p){const c=CFG,hx=c.L/2000,hz=c.W/2000,H=c.H/1000;this.g=new T.Group;p.add(this.g);
+   for(let i=0;i<7;i++)bx(c.L/7000*.82,.02,c.W/1000,mat.wood,this.g,-hx+(i+.5)*c.L/7000,.13,0);for(const z of[-1,0,1])bx(c.L/1000,.02,.1,mat.wood,this.g,0,.01,z*(hz-.05));const vs=c.kind!=="h",X=[-hx+.05,hx-.05];if(!vs)X.push(0);else for(let i=1;i<c.nb;i++)X.push(c.L/1000*(i/c.nb-.5));for(const x of X)for(const z of[-1,0,1])bx(vs?.07:.1,.1,.1,mat.wood,this.g,x,.07,z*(hz-.05));
+   if(c.load==="box"){const n=Math.max(2,Math.round((H-.15)/.3)),h=(H-.15)/n;for(let k=0;k<n;k++){const a=k%2?3:2,b=k%2?2:3;for(let i=0;i<a;i++)for(let j=0;j<b;j++){const w=c.L/1000/a,d=c.W/1000/b;bx(w-.006,h-.004,d-.006,bm[(i+j*2+k)%3],this.g,-hx+(i+.5)*w,.15+(k+.5)*h,-hz+(j+.5)*d)}}}else stack(this.g,c,hx,hz,H);
+   this.bd=[];for(let i=0;i<c.nb;i++){if(vs){const b=new T.Group,x=-stopX(c,i),w=2*hz+.012,t=H-.108;this.g.add(b);bx(.019,.003,w,BAND,b,x,H+.004,0);bx(.019,.003,w,BAND,b,x,.108,0,false);for(const q of[-1,1])bx(.019,t,.003,BAND,b,x,.108+t/2,q*(hz+.0045));bx(.018,c.kind==="s"?.05:.004,c.kind==="s"?.004:.05,BAND,b,x,c.kind==="s"?SHY(c):H+.0065,c.kind==="s"?-(hz+.007):0,false);this.bd.push(b);continue}
+    const b=new T.Group,y=bandY(c,i);this.g.add(b);ring(b,hx+.004,hz+.004,y,.019,CR(),BAND2);bx(.05,.018,.003,BAND,b,0,y,-(hz+.0055),false);this.bd.push(b)}}
+  set(L){this.bd.forEach((b,i)=>b.visible=i<L.b)}}
+
+ 
+ const bandTex=()=>tex(32,128,(g,w,h)=>{g.fillStyle="#d9e022";g.fillRect(0,0,w,h);g.strokeStyle="rgba(120,125,0,.45)";g.lineWidth=2;for(let y=-32;y<h+32;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+16);g.moveTo(w,y);g.lineTo(0,y+16);g.stroke()}g.fillStyle="#2b3205";g.fillRect(0,0,w,14);g.fillStyle="rgba(90,95,0,.6)";g.fillRect(0,0,2,h);g.fillRect(w-2,0,2,h)},1,1);
+ const BW=.0095,FLOW=bandTex(),FLT=M("#fff",.4,0,{map:FLOW});
+ 
+ function along(g){const u=g.attributes.uv,L=g.parameters.path.getLength();for(let i=0;i<u.count;i++)u.setXY(i,u.getY(i),u.getX(i)*L*10);return g}
+ 
+ function round(Q,R){const o=[],S=8,C=7,m=Q.length-1;let p=Q[0];for(let i=1;i<=m;i++){const a=Q[i-1],b=Q[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6,d=[(b[0]-a[0])/l,(b[1]-a[1])/l],r=i<m?Math.min(R,l*.45):0,e=[b[0]-d[0]*r,b[1]-d[1]*r];for(let k=0;k<S;k++)o.push([p[0]+(e[0]-p[0])*k/S,p[1]+(e[1]-p[1])*k/S]);if(i<m){const c=Q[i+1],n=Math.hypot(c[0]-b[0],c[1]-b[1])||1e-6,q=Math.min(R,n*.45),f=[b[0]+(c[0]-b[0])/n*q,b[1]+(c[1]-b[1])/n*q];for(let k=0;k<C;k++){const t=k/C,w=1-t;o.push([w*w*e[0]+2*w*t*b[0]+t*t*f[0],w*w*e[1]+2*w*t*b[1]+t*t*f[1]])}p=f}else o.push(e)}return o}
+ function bandLoop(p,flat,A,B){const n=round(A,.1).length,G=new T.BufferGeometry,ix=[],pos=new Float32Array(n*24),uv=new Float32Array(n*16);G.setAttribute("position",new T.BufferAttribute(pos,3));G.setAttribute("uv",new T.BufferAttribute(uv,2));for(let i=0;i<n-1;i++)for(let f=0;f<4;f++){const a=i*8+f*2,b=a+8;ix.push(a,a+1,b+1,a,b+1,b)}G.setIndex(ix);
+  const o=new T.Mesh(G,new T.MeshStandardMaterial({map:bandTex(),emissive:"#4d5200",emissiveIntensity:.7,roughness:.38,side:T.DoubleSide}));o.frustumCulled=false;o.castShadow=true;p.add(o);
+  const tip=new T.Mesh(new T.BoxGeometry(flat?.034:BW*2+.004,flat?BW*2+.004:.034,flat?.006:.034),new T.MeshStandardMaterial({color:"#ff5a1f",emissive:"#ff5a1f",emissiveIntensity:.9}));p.add(tip);o.tip=tip;
+  o.put=(u,k,a0,b0)=>{const a=[...A],b=[...B];a[0]=a[a.length-1]=a0;if(b0)b[0]=b[b.length-1]=b0;const a1=round(a,.1),b1=round(b,.012),q=[];
+   
+   for(let i=0;i<n;i++){const f=i/(n-1),t=sm(Math.min(1,Math.max(0,k*1.7-.7*f)));q.push([a1[i][0]+(b1[i][0]-a1[i][0])*t,a1[i][1]+(b1[i][1]-a1[i][1])*t])}
+   const l=[0];for(let i=1;i<n;i++)l.push(l[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const Z=l[n-1]*u;let e=q[n-1];for(let i=0;i<n;i++){let c=q[i],s=l[i];if(s>=Z){const j=l.findIndex(x=>x>=Z),h=Math.max(1,j),t=(Z-l[h-1])/((l[h]-l[h-1])||1);c=[q[h-1][0]+(q[h][0]-q[h-1][0])*t,q[h-1][1]+(q[h][1]-q[h-1][1])*t];s=Z;e=c}const v=(s-Z)*10;
+    const g0=q[Math.max(0,i-1)],g1=q[Math.min(n-1,i+1)],gl=Math.hypot(g1[0]-g0[0],g1[1]-g0[1])||1,nx=-(g1[1]-g0[1])/gl*.0016,ny=(g1[0]-g0[0])/gl*.0016,K=[[-BW,1],[BW,1],[BW,1],[BW,-1],[BW,-1],[-BW,-1],[-BW,-1],[-BW,1]];
+    for(let f=0;f<8;f++){const w=K[f][0],x=c[0]+nx*K[f][1],y=c[1]+ny*K[f][1],b=(i*8+f)*3;if(flat){pos[b]=x;pos[b+1]=w;pos[b+2]=y}else{pos[b]=w;pos[b+1]=y;pos[b+2]=x}uv[(i*8+f)*2]=f%2;uv[(i*8+f)*2+1]=v}}
+   G.attributes.position.needsUpdate=G.attributes.uv.needsUpdate=true;G.computeVertexNormals();if(flat)tip.position.set(e[0],0,e[1]);else tip.position.set(0,e[1],e[0]);o.len=Z};return o}
+ 
+ function showBand(s,p,a0,b0){const go=!["IN","ARCH","ARCR","STEP","BACK"].includes(s.st),L=P.loop;L.visible=go;L.tip.visible=s.st==="FEED"||s.st==="MISS";if(go)L.put(s.st==="FEED"?s.u:s.st==="MISS"?.75*(1-s.u):1,p.rev*.94+p.ten*.06,a0,b0)}
+ 
+ const GL=M("#dfeaf0",.2,.05,{transparent:true,opacity:.3,depthWrite:false}),GB=M("#2b3235",.5,0,{transparent:true,opacity:.28,depthWrite:false});
+ const RAL=M("#ebe9e2",.45,.06),PLT=M("#aeb5b8",.32,.75),GRY=M("#8f979a",.5,.4);
+ 
+ function reelStand(g,z,way){const b=new T.Group;b.position.set(0,0,z);g.add(b);bx(.56,.62,1.36,RAL,b,0,.42,0);for(const x of[-.22,.22])for(const q of[-.6,.6]){cy(.012,.1,mat.steel,b,x,.07,q);cy(.045,.02,mat.steel,b,x,.012,q)}
+  for(const q of[-.02,.02])bx(.004,.5,.006,mat.dark,b,.283,.42,q*3,false);bx(.06,.62,.16,RAL,b,.12,1.02,-.32);bx(.09,1.05,.12,RAL,b,0,1.25,.44);for(const y of[.93,1.68])cy(.055,.26,mat.black,b,.13,y,.44,"x");
+  const r=new T.Group;r.position.set(-.05,1.16,-.32);b.add(r);for(const x of[-.09,.09])cy(.31,.012,mat.black,r,x,0,0,"x");cy(.24,.16,BAND,r,0,0,0,"x");cy(.05,.3,mat.steel,r,0,0,0,"x");bx(.02,.05,.4,GRY,r,.1,0,0);P.reel=r;
+  add(along(new T.TubeGeometry(new T.CatmullRomCurve3([[-.05,1.4,-.32],[.08,1.72,.40]].map(e=>new T.Vector3(...e))),4,.008,6)),FLT,b);add(along(new T.TubeGeometry(new T.CatmullRomCurve3([[.13,.88,.46],...way].map(e=>new T.Vector3(...e))),40,.008,6)),FLT,b);
+  P.blamp=["#19b45b","#ffb51c","#ff3b2b"].map((q,i)=>cy(.028,.06,new T.MeshStandardMaterial({color:q,emissive:q,emissiveIntensity:0}),b,-.2,.98+i*.062,.6));cy(.01,.25,mat.steel,b,-.2,.84,.6)}
+ 
+ function lance(g){const a=new T.Group;g.add(a);bx(.075,.045,1.72,GL,a,0,CT+.074,0);bx(.03,.008,1.7,GB,a,0,CT+.098,0);bx(.01,.02,1.6,mat.dark,a,.043,CT+.06,0,false);return a}
+ function lanceDrive(g,z){bx(.22,.14,.3,GRY,g,.02,CT-.03,z);const m=cy(.075,.3,mat.blue,g,.22,CT-.03,z,"x");for(let i=0;i<5;i++)cy(.082,.012,mat.blue,g,.14+i*.04,CT-.03,z,"x");cy(.05,.03,mat.steel,g,.07,CT+.055,z);bx(.5,.05,1.3,RAL,g,0,.12,z+.12);for(const x of[-.2,.2])for(const q of[-.5,.6]){bx(.1,.3,.1,RAL,g,x,.28,z+q*.75+.1);cy(.045,.02,mat.steel,g,x,.012,z+q+.1);cy(.012,.1,mat.steel,g,x,.06,z+q+.1)}}
+ const TR=.78,TK=.765;
+ 
+ function sideM(p){const g=new T.Group,hz=CFG.W/2000,H=CT+CFG.H/1000,TY=H+.24,HY=CT+SHY(CFG);p.add(g);
+  const zc=TR+.045;bx(.1,TY-.27,.1,GL,g,0,(TY+.27)/2,zc);bx(.3,.03,.34,RAL,g,0,.03,zc);bx(.16,.22,.2,RAL,g,0,.14,zc);bx(.1,.1,2*zc+.1,GL,g,0,TY+.05,0);bx(.1,TY-HY-.35,.1,GL,g,0,(TY+HY+.38)/2,-zc);
+  for(const q of[-1,1]){const d=bx(.104,.09,.3,GL,g,0,TY-.07,q*(zc-.12));d.rotation.x=q*.78;for(const y of[0,.05])for(const w of[0,.06])cy(.009,.012,mat.dark,g,.056,TY+.03+y,q*(zc-w),"x")}
+  bx(.02,TY-CT-.15,.012,GB,g,0,(TY+CT)/2,TR+.002);bx(.02,.012,1.5,GB,g,0,TY,0);
+  const pb=new T.Group;g.add(pb);bx(.13,.05,1.1,PLT,pb,0,.025,0);for(const q of[-.35,.35])cy(.012,.62,mat.steel,pb,.0,.33,q);cy(.016,.5,mat.steel,pb,0,.27,0);for(const q of[-.35,.35])cy(.028,.12,GRY,g,0,TY+.15,q);cy(.04,.36,M("#c9ced0",.3,.7),g,0,TY+.28,0);cy(.045,.04,mat.dark,g,0,TY+.47,0);
+  const b=new T.Group;g.add(b);bx(.52,.74,.5,RAL,b,0,HY,-1.09);bx(.44,.7,.012,PLT,b,0,HY,-.835);bx(.03,.7,.02,mat.black,b,0,HY,-.829);cy(.05,.05,M("#e8d21a",.4),b,.17,HY-.24,-.82,"z");bx(.1,.06,.03,GRY,b,0,HY-.05,-.822);bx(.005,.34,.3,PLT,b,.263,HY+.05,-1.1);for(let i=0;i<5;i++)bx(.006,.012,.16,mat.dark,b,.267,HY+.1-i*.035,-1.1,false);bx(.05,.09,.06,GRY,b,.29,HY+.25,-.9);cy(.02,.09,mat.steel,b,.29,HY+.17,-.9);
+  bx(.5,.05,.62,RAL,b,0,HY-.4,-1.55);cy(.07,.24,GRY,b,.1,HY-.5,-1.62,"z");for(const x of[-.2,.2])bx(.05,.05,1.0,mat.steel,b,x,HY-.4,-1.3);P.body=b;
+  for(const x of[-.2,.2])for(const z of[-1.02,-1.42])bx(.08,HY-.55,.08,RAL,g,x,(HY-.55)/2+.12,z);lanceDrive(g,-1.32);P.lance=lance(g);reelStand(g,-3.35,[[.06,.9,1.1],[0,.95,2.05]]);
+  const y0=CT+.108,L=bandLoop(g,false,[[-TK,HY],[-TK,TY-.016],[TK,TY-.016],[TK,y0],[-TK,y0],[-TK,HY]],[[-hz-.004,HY],[-hz-.004,H+.004],[hz+.004,H+.004],[hz+.004,y0],[-hz-.004,y0],[-hz-.004,HY]]);P.loop=L;
+  P.pose=(s,q)=>{const f=q.fwd*(.815-hz);b.position.z=f;P.lance.position.z=-1.72*(1-s.la);pb.position.y=TY-.07-q.push*(TY-.07-H-.004);showBand(s,q,[-TK+f*(TK-hz)/(.815-hz),HY])}}
+ 
+ function overM(p){const g=new T.Group,hz=CFG.W/2000,H=CT+CFG.H/1000,TY=H+.3,YT=TY+1.0,zc=TR+.15;p.add(g);
+  for(const q of[-1,1]){bx(.34,.03,.34,RAL,g,0,.03,q*zc);bx(.16,YT-TY,.14,RAL,g,0,(YT+TY)/2+.03,q*zc);bx(.16,TY,.14,GL,g,0,TY/2+.03,q*zc);const d=bx(.12,.08,.36,RAL,g,0,YT-.12,q*(zc-.16));d.rotation.x=q*.78;bx(.02,YT-TY-.1,.03,mat.steel,g,.09,(YT+TY)/2,q*(zc-.05));
+   bx(.06,TY-CT-.12,.05,GL,g,0,(TY+CT)/2+.04,q*(TR+.028));bx(.02,TY-CT-.12,.012,GB,g,0,(TY+CT)/2+.04,q*(TR+.002));bx(.06,.05,.46,GL,g,0,TY+.028,q*(TR-.2));bx(.02,.012,.46,GB,g,0,TY,q*(TR-.2))}
+  bx(.2,.16,2*zc+.16,RAL,g,0,YT+.1,0);cy(.05,.62,M("#c9ced0",.3,.7),g,0,YT+.38,0);cy(.056,.05,mat.dark,g,0,YT+.7,0);
+  const b=new T.Group;g.add(b);bx(.46,.5,.72,RAL,b,0,TY+.3,0);bx(.42,.012,.68,PLT,b,0,TY+.045,0);bx(.03,.02,.68,mat.black,b,0,TY+.035,0);bx(.1,.03,.1,GRY,b,0,TY+.03,.02);bx(.005,.3,.4,PLT,b,.233,TY+.3,0);for(let i=0;i<5;i++)bx(.006,.012,.2,mat.dark,b,.238,TY+.36-i*.035,0,false);bx(.2,.07,1.62,RAL,b,0,TY+.6,0);for(const q of[-1,1])bx(.16,.2,.08,GRY,b,0,TY+.6,q*.76);cy(.03,1.0,mat.steel,b,0,TY+1.1,0);P.body=b;
+  lanceDrive(g,-1.32);P.lance=lance(g);reelStand(g,-3.0,[[-.05,.95,1.3],[-.24,1.25,1.9],[-.24,YT-.35,1.94],[-.2,YT-.02,2.2],[-.03,YT,2.95]]);
+  const y0=CT+.108;P.loop=bandLoop(g,false,[[0,TY-.012],[TK,TY-.012],[TK,y0],[-TK,y0],[-TK,TY-.012],[0,TY-.012]],[[0,H+.004],[hz+.004,H+.004],[hz+.004,y0],[-hz-.004,y0],[-hz-.004,H+.004],[0,H+.004]]);
+  P.pose=(s,q)=>{const f=q.fwd*(TY+.035-H-.01);b.position.y=-f;P.lance.position.z=-1.72*(1-s.la);showBand(s,q,[0,TY-.012-q.fwd*(TY-.012-H-.004)])}}
+ function conveyor(p,x0,x1){const L=x1-x0,m=(x0+x1)/2;for(const s of[-1,1]){bx(L,.14,.05,mat.blue,p,m,CT-.06,s*.68);for(let x=x0+.2;x<x1;x+=1.1)bx(.07,CT-.13,.07,mat.dark,p,x,(CT-.13)/2,s*.66)}for(let x=x0+.08;x<x1-.03;x+=.125)cy(.036,1.3,mat.steel,p,x,CT-.037,0,"z");bx(.3,.2,.2,mat.dark,p,m,.24,.45);cy(.08,.26,mat.blue,p,m+.25,.24,.45,"x")}
+ build=()=>{if(root){sc.remove(root);root.traverse(o=>o.geometry&&o.geometry.dispose())}root=new T.Group;sc.add(root);P={};
+  conveyor(root,-4.2,6);({h:strapper,s:sideM,o:overM})[CFG.kind](root,0);if(CFG.kind==="h"){P.arch.children.forEach(m=>{const q=m.geometry&&m.geometry.parameters;if(!q)return;if(m.material===mat.frame&&(q.height===.14||q.width===.09))m.material=GL;if(m.material===mat.black&&q.height===.03)m.material=GB});P.arch.remove(P.loop);const hx=CFG.L/2000+.006,hz=CFG.W/2000+.006;P.loop=bandLoop(P.arch,true,[[0,-.94],[.46,-.94],[.7,-.9],[.7,.74],[-.7,.74],[-.7,-.9],[-.46,-.94],[0,-.94]],[[0,-hz],[.38,-hz],[hx,-hz],[hx,hz],[-hx,hz],[-hx,-hz],[-.38,-hz],[0,-hz]])}slots=[0,1,2,3].map(()=>new Pal(root));if(lw)draw3()};
+ 
+ const VW={h:{all:[.95,1.2,6.6,.1,1.35,-.2],head:[.35,.62,2.1,0,1.2,-.85,1],back:[-1.0,1.1,4.6,0,1.3,-.6],top:[1.57,.12,6.2,0,1,-.2]},
+  s:{all:[.62,1.22,7.2,-.1,1.15,-.6],head:[.12,1.12,3.0,0,1.25,-.75],arch:[.35,1.36,2.7,0,.62,-.35],back:[-.75,1.15,5.6,0,1.15,-1.1],top:[1.57,.12,7,0,1,-.7]},
+  o:{all:[.62,1.2,7.6,-.1,1.4,-.5],head:[.45,1.2,3.1,0,2,0,2],arch:[.35,1.36,2.7,0,.62,-.35],back:[-.75,1.15,5.8,0,1.35,-.9],top:[1.57,.12,7,0,1,-.6]}};let vw=VW.h;let o=[...vw.all],to=[...vw.all],lw=0,lh=0;
+ 
+ let fol=false;const tv=new T.Vector3;
+ function setFollow(v){fol=v;$("cBandF").setAttribute("aria-pressed",v);if(v){to=CFG.kind==="h"?[.95,.72,2.4,0,1.2,0]:[.85,1.05,2.4,0,1.2,0];if(+$("speed").value>=1){$("speed").value=".3"}}}
+ let man=false,lt0=0;
+ function follow(s){const c=CFG,h=c.kind==="h",y=h?CT+s.by:CT+c.H/2000,sm2=["FEED","MISS"].includes(s.st);let q=[0,y,0,h?3.4:4.4];if(Math.abs(to[0]-lt0)>1e-6)man=true;
+  
+  if(sm2){P.loop.tip.getWorldPosition(tv);q=[tv.x,tv.y,tv.z,1.7];if(!man){if(h){let a=Math.atan2(tv.z,tv.x);if(a<-Math.PI/2)a+=Math.PI*2;to[0]=Math.min(Math.PI-.25,Math.max(.25,a));to[1]=1}
+    else{const H=CT+c.H/1000,top=tv.y>H+.12,bot=tv.y<CT+.16,hd=c.kind==="s"&&tv.z<0&&Math.abs(tv.y-CT-SHY(c))<.42;to[0]=bot?.02:top?.55:tv.z>0?1.05:hd?-.27:-1.05;to[1]=bot?1.535:top?(c.kind==="s"?.95:1.3):1.2}}}
+  else{if(["G1","G2","CUT","HEAT","PRESS","VIB","COOL"].includes(s.st))q=c.kind==="o"?[0,CT+c.H/1000,0,2.2]:[0,h?y:CT+SHY(c),-c.W/2000-.1,2.2];if(!man){to[0]=h?.95:q[3]<3?.3:.85;to[1]=h?.72:q[3]<3?1.2:1.05}}
+  lt0=to[0];to[3]=q[0];to[4]=q[1];to[5]=q[2];if(fst!==s.st){fst=s.st;to[2]=q[3]}}
+ let fst="";
+ $("cams").onclick=e=>{const k=e.target.dataset.c;if(k==="band"){fst="";setFollow(true);man=false;lt0=to[0];return}if(k&&fol)setFollow(false);if(k)to=[...VW[CFG.kind][k]]};
  const pt=new Map;let pd=0;const el=R.domElement;el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0};el.onpointerup=el.onpointercancel=e=>{pt.delete(e.pointerId);pd=0};el.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)to[2]=Math.min(14,Math.max(1.6,to[2]*pd/d));pd=d}else{to[0]+=dx*.006;to[1]=Math.min(1.5,Math.max(.1,to[1]-dy*.005))}};el.addEventListener("wheel",e=>{e.preventDefault();to[2]=Math.min(14,Math.max(1.6,to[2]*Math.exp(e.deltaY*.001)))},{passive:false});
  draw3=()=>{const w=V.clientWidth,h=V.clientHeight;if(w!==lw||h!==lh){lw=w;lh=h;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  const s=sim,p=s.pose,y=CT+s.by,hz=CFG.W/2000;if(to[6])to[4]=y;
+  const s=sim,p=s.pose,y=CT+s.by,hz=CFG.W/2000;if(fol&&P.loop)follow(s);else if(to[6]===1)to[4]=y;if(to[6]===2)to[4]=CT+CFG.H/1000+.25;
   for(let i=0;i<6;i++)o[i]+=(to[i]-o[i])*.14;const far=o[2]*Math.max(1,1.35/cam.aspect);cam.position.set(o[3]+far*Math.sin(o[1])*Math.cos(o[0]),Math.max(.15,o[4]+far*Math.cos(o[1])),o[5]+far*Math.sin(o[1])*Math.sin(o[0]));cam.lookAt(o[3],o[4],o[5]);
-  slots.forEach((g,i)=>{const L=s.q[i];g.g.visible=!L.none;g.g.position.set((i-1+s.p)*DIST,CT,0);g.set(L)});
-  P.arch.position.y=y;const hs=p.fwd*(.93-hz);P.bhead.position.z=hs;P.bpush.position.z=.7+p.push*(hz+.02-.7);
-  const go=!["IN","ARCH","BACK"].includes(s.st);P.loop.visible=go;if(go)P.loop.put(s.st==="FEED"?s.u:s.st==="MISS"?.75*(1-s.u):1,Math.max(p.rev*.96+p.ten*.04,0),-.94+hs);
-  P.reel.rotation.z=-s.roll*2;P.blamp[0].material.emissiveIntensity=running&&!s.alarm?1.6:0;P.blamp[2].material.emissiveIntensity=s.alarm?1.6:0;R.render(sc,cam)};
- window.PARTS=()=>P;window.CAM=k=>{to=[...(vw[k]||k)];o=[...to]}
+  slots.forEach((g,i)=>{const L=s.q[i];g.g.visible=!L.none;g.g.position.set((i-1)*DIST+s.px,CT,0);g.set(L)});
+  if(CFG.kind!=="h")P.pose(s,p);else{P.arch.position.y=y;const hs=p.fwd*(.93-hz);P.bhead.position.z=hs;P.bpush.position.z=.7+p.push*(hz+.02-.7);
+  showBand(s,p,[0,-.94+hs],[0,-hz-.006])}
+  P.reel.rotation[CFG.kind==="h"?"z":"x"]=-s.roll/.24;FLOW.offset.y=-(s.roll*10%1);P.blamp[0].material.emissiveIntensity=running&&!s.alarm?1.6:0;P.blamp[2].material.emissiveIntensity=s.alarm?1.6:0;R.render(sc,cam)};
+ window.PARTS=()=>P;window.CAM=k=>{if(k==="band"){fst="";setFollow(true);man=false;lt0=to[0];o=[...to];return}if(fol)setFollow(false);to=[...(VW[CFG.kind][k]||k)];o=[...to]}
 })();
-$("load").value=CFG.load;setType(CFG.type);compare();
+$("load").value=CFG.load;setType(CFG.type);setKind(CFG.kind);compare();
 let last=0,acc=0,uiT=0;function frame(t){const d=Math.min(.05,(t-last)/1000);last=t;if(running){acc+=d*$("speed").value;const D=.01;while(acc>=D){acc-=D;sim.tick(D)}}draw3();if(t-uiT>80){uiT=t;ui()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(T&&!matchMedia("(prefers-reduced-motion: reduce)").matches)running=true;
-window.SIM={get s(){return sim},Strap,CFG,measure,setType,to(st,u=.5){let n=0;while(sim.st!==st&&n++<60000)sim.tick(.01);const D=dur(CFG,st);while(sim.st===st&&sim.t<D*u-.01)sim.tick(.01);return sim.st}};
+window.SIM={get s(){return sim},Strap,CFG,measure,setType,setKind,to(st,u=.5){let n=0;while(sim.st!==st&&n++<60000)sim.tick(.01);const D=dur(CFG,st);while(sim.st===st&&sim.t<D*u-.01)sim.tick(.01);return sim.st}};
 </script>
 </body>
 </html>
