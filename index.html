@@ -77,6 +77,10 @@ h3{font-size:26px;line-height:1.46;font-weight:600;letter-spacing:-.01em}
 .vid svg{width:88px;height:88px;transition:transform .15s}.vid button:hover svg{transform:scale(1.06)}
 .vid.on button{display:none}
 
+.simc{display:grid;grid-template-columns:1fr 440px;gap:72px;align-items:center}
+.simc img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.simc p{color:var(--soft);margin:20px 0}.simc li{border-top:1px solid var(--line);padding:12px 0}.simc .btn{margin-top:20px}
+
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px}
 .steps li{border-top:2px solid var(--navy);padding-top:20px}
 .steps i{display:block;font-style:normal;font-size:26px;line-height:38px;font-weight:600;color:var(--blue)}
@@ -92,7 +96,7 @@ footer a{color:var(--blue)}
 
 @media (max-width:1240px){
   .top .t{width:42vw}.top h1{font-size:5vw}.top video{width:54vw}
-  .main{grid-template-columns:36vw 1fr;gap:44px}.rows>div{grid-template-columns:280px 1fr}nav{gap:26px}
+  .main{grid-template-columns:36vw 1fr;gap:44px}.simc{grid-template-columns:1fr 36vw;gap:44px}.rows>div{grid-template-columns:280px 1fr}nav{gap:26px}
 }
 @media (max-width:860px){
   :root{--pad:20px}
@@ -114,6 +118,7 @@ footer a{color:var(--blue)}
   .facts{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:28px}.facts dd{font-size:18px;line-height:28px}
   .rows{margin-top:28px}.rows>div{display:block;padding:20px 0}.rows p{margin-top:6px}
   .rows.eq{margin-top:24px}.rows.eq>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:16px 0}.rows.eq h3{font-size:18px;line-height:28px}.rows.eq p{margin:0}
+  .simc{display:block}.simc h2{margin-top:28px}.simc p{margin:16px 0}
   .main{display:block}.main h2{margin-top:28px}.main p{margin:16px 0}
   .g{margin-top:40px}.g ul,.g .four{grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:14px}.g ul:not(.four) li:first-child{grid-column:1/-1}
   .g b{font-size:18px;line-height:28px}
@@ -130,8 +135,8 @@ footer a{color:var(--blue)}
 <body>
 <header>
   <a class="brand" href="#top"><img src="logo_navy.png" alt="">에스제이제어</a>
-  <nav><a href="#service">사업 분야</a><a href="#cases">작업 사례</a><a href="#process">진행 순서</a><a class="btn" href="#contact">견적 · 문의</a></nav>
-  <details class="menu"><summary>메뉴</summary><div><a href="#service">사업 분야</a><a href="#cases">작업 사례</a><a href="#process">진행 순서</a><a href="#contact">견적 · 문의</a></div></details>
+  <nav><a href="#service">사업 분야</a><a href="#cases">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="#process">진행 순서</a><a class="btn" href="#contact">견적 · 문의</a></nav>
+  <details class="menu"><summary>메뉴</summary><div><a href="#service">사업 분야</a><a href="#cases">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="#process">진행 순서</a><a href="#contact">견적 · 문의</a></div></details>
 </header>
 <main>
 <div class="top" id="top">
@@ -182,6 +187,13 @@ footer a{color:var(--blue)}
     <li><a href="case1.html"><img src="work11.jpg" alt="단자 배선" loading="lazy"><b>단자 배선</b><span>작업 내용 보기 →</span></a></li>
   </ul></div>
 </section>
+<section class="pale" id="sim"><div class="simc">
+  <a href="simulator.html" tabindex="-1" aria-hidden="true"><img src="sim.jpg" alt="" loading="lazy"></a>
+  <div><h2>랩핑기를<br>직접 돌려 보세요</h2>
+  <p>필름을 감고, 자르고, 붙이는 동작을 3D로 볼 수 있습니다. 방식과 속도를 바꾸면 시간당 몇 개를 포장하는지도 나옵니다.</p>
+  <ul><li>턴테이블 · 암 · 수평밴딩기 콤보</li><li>탑시트 덮기</li><li>필름 끊김 같은 고장 상황</li></ul>
+  <a class="btn" href="simulator.html">시뮬레이터 열기</a></div>
+</div></section>
 <section class="dark" id="field">
   <h2>작업 동영상</h2>
   <div class="vid"><video muted loop playsinline preload="none" poster="field_poster.jpg" aria-label="랩핑기와 밴딩기가 돌아가는 현장 영상"><source src="field.mp4" type="video/mp4"></video>
