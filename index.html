@@ -88,9 +88,10 @@ section{padding:92px 0 0}
 .eq span{font-size:19px;font-weight:700}
 
 .field{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:28px;border:1px solid var(--line);background:var(--k2)}
-.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:18px}
-.gal>*{border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(11,15,20,0) 25%,rgba(11,15,20,.82) 62%,rgba(11,15,20,.97) 100%),var(--p) var(--pos,center)/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:1px solid var(--line)}
-.gal>:first-child{grid-row:span 2;background-image:linear-gradient(180deg,rgba(11,15,20,0) 60%,rgba(11,15,20,.95) 100%),var(--p)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:18px}
+.gal>*{border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(11,15,20,0) 38%,rgba(11,15,20,.8) 72%,rgba(11,15,20,.95) 100%),var(--p) var(--pos,center)/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:1px solid var(--line)}
+.gal>:first-child{grid-row:span 2;grid-column:span 2;background-image:linear-gradient(180deg,rgba(11,15,20,0) 60%,rgba(11,15,20,.95) 100%),var(--p)}
+.gal small,.gal b{text-shadow:0 1px 5px #0b0f14,0 0 2px #0b0f14}
 .gal small{color:var(--a);font-weight:700;font-size:14px}
 .gal b{font-size:18px}
 .gal i{font-style:normal;font-weight:500;font-size:14px;color:var(--a);white-space:nowrap;margin-left:6px}
@@ -132,9 +133,12 @@ footer{border-top:1px solid var(--line);color:var(--g);font-size:14px;padding:26
   .eq div{padding:0 20px}
   .eq div:nth-child(3){border-left:0}
   .eq span{font-size:17px}
-  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px;gap:12px}
-  .gal>:first-child{grid-column:span 2;grid-row:auto}
-  .gal>*{padding:16px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:12px}
+  .gal>:first-child{grid-row:auto;height:210px}
+  .gal{grid-template-rows:210px}
+  .gal>*{padding:14px 16px;background-image:linear-gradient(180deg,rgba(11,15,20,0) 20%,rgba(11,15,20,.82) 58%,rgba(11,15,20,.96) 100%),var(--p)}
+  .gal b{font-size:17px}
+  .gal i{display:block;margin:0;font-size:13px}
   .ct{flex-direction:column;align-items:stretch;padding:32px 22px;margin:68px 0 40px}
   .ct h2{font-size:28px}
   footer{padding-bottom:90px}
@@ -199,7 +203,11 @@ footer{border-top:1px solid var(--line);color:var(--g);font-size:14px;padding:26
   <div class="gal">
     <div style="--p:url(work1.jpg)"><small>랩핑기</small><b>랩핑기 · 이송 라인</b></div>
     <a style="--p:url(work2.jpg)" href="case1.html"><small>밴딩기</small><b>밴딩기 설비 <i>자세히 →</i></b></a>
+    <div style="--p:url(work6.jpg)"><small>밴딩기</small><b>2단 적재 밴딩</b></div>
+    <div style="--p:url(work7.jpg)"><small>랩핑기</small><b>랩핑기 현장 설치</b></div>
+    <div style="--p:url(work8.jpg)"><small>자동라인</small><b>팔레트 이송 라인</b></div>
     <div style="--p:url(work3.jpg)"><small>자동라인</small><b>포장 설비 구동부</b></div>
+    <div style="--p:url(work9.jpg);--pos:center 20%"><small>터치</small><b>터치 조작반</b></div>
     <a style="--p:url(work4.jpg)" href="case2.html"><small>판넬 제작</small><b>PLC 제어반 <i>자세히 →</i></b></a>
     <div style="--p:url(work5.jpg);--pos:center 40%"><small>인버터</small><b>모터 속도 제어반</b></div>
   </div>
