@@ -49,9 +49,10 @@ label.i{display:flex;gap:6px;align-items:center}
 .cta{background:#12305a;color:#fff;padding:36px max(16px,calc((100vw - 1476px)/2));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:20px}
 .cta b{font-size:22px;font-weight:600}.cta p{margin:4px 0 0;color:#c9d6e6;font-size:16px}.cta a{background:#fff;color:#12305a;font-weight:600;font-size:17px;padding:13px 26px;border-radius:4px;text-decoration:none}.cta a:hover{background:#c9d6e6}
 @media(max-width:560px){.site{height:60px}.site .b{font-size:19px}#view{height:62vh;min-height:340px}#cams button{min-height:34px;padding:3px 9px;font-size:13px}}
+.sw{display:flex;gap:6px;margin-bottom:10px}.sw a{padding:9px 18px;border:1px solid #a7b3b6;border-radius:5px;background:#fff;color:#12305a;text-decoration:none;font-weight:600}.sw a[aria-current]{background:#12305a;color:#fff}
 </style>
 </head>
-<body><header class="site"><a class="b" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><a href="index.html">← 홈으로</a></header><main>
+<body><header class="site"><a class="b" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><a href="index.html">← 홈으로</a></header><main><nav class="sw" aria-label="시뮬레이터 고르기"><a href="simulator.html" aria-current="page">랩핑기</a><a href="banding.html">밴딩기</a></nav>
 <div class="top"><h1>랩핑기 시뮬레이터</h1>
  <button id="bRun">자동 운전</button><button id="bStop">정지</button><button id="bReset">처음부터</button>
  <label class="i">빠르기 <select id="speed"><option value="1">실제 속도</option><option value="3" selected>3배</option><option value="8">8배</option><option value="20">20배</option></select></label>
