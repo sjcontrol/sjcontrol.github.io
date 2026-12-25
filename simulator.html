@@ -40,7 +40,6 @@ label.i{display:flex;gap:6px;align-items:center}
 .leds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}.led{display:flex;gap:7px;align-items:center;font-size:13px}.led i{width:11px;height:11px;border-radius:50%;background:#dbe2e4;border:1px solid #a7b3b6;flex:none}.led.on i{background:var(--run);border-color:var(--run)}
 #log{height:130px;overflow:auto;font-size:13px}#log div{padding:2px 0;border-bottom:1px solid #edf0f1}#log .bad{color:var(--bad)}
 .note{font-size:12px;color:var(--sub);margin:8px 0 0}
-#ch{display:block;width:100%;height:298px}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#state{font-size:17px}#why{font-size:12px}}
 .leds{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -63,14 +62,13 @@ label.i{display:flex;gap:6px;align-items:center}
  <section class="p nums"><div><b id="nCar"></b>해드 높이</div><div><b id="nRpm"></b>지금 회전</div><div><b id="nLift"></b>필름 겹침 (계산)</div><div><b id="nFs"></b>지금 필름 속도 · 늘어남</div><div><b id="nG"></b>적재물 모서리 원심력</div><div><b id="nFilm"></b>필름 사용량</div><div><b id="nMin"></b>가장 얇은 곳</div><div><b id="nCyc"></b>1사이클</div><div><b id="nCnt"></b>완료</div></section>
  <section class="p"><h2>1사이클 시간이 어디서 드나</h2><div id="bar"></div><div id="leg"></div></section>
  <section class="p"><h2>방식별 시간당 파레트 수 (지금 설정으로 계산)</h2><div class="tw"><table id="cmp"></table></div></section>
- <section class="p"><h2>타이밍 차트 (최근 2분)</h2><canvas id="ch" aria-label="입출력 타이밍 차트"></canvas></section>
  <section class="p" id="stepcard"><h2>자동 스텝</h2><div id="steps"></div></section>
  <section class="p"><h2>입출력</h2><div class="leds" id="leds"></div></section>
 </div>
 <div class="col">
  <section class="p"><h2>장비</h2>
   <label class="sel">방식<select id="type"><option value="arm">암 타입</option><option value="table" selected>턴테이블 타입</option><option value="combo">콤보 (수평밴딩기 + 암 랩핑기)</option></select></label>
- <label class="sel">제품 진행 방향<select id="hand"><option value="ccw">왼쪽 → 오른쪽</option><option value="cw">오른쪽 → 왼쪽</option></select><small id="dirn"></small></label>
+ <label class="sel">적재물<select id="load"><option value="box">박스</option><option value="bag">포대</option><option value="block">벽돌 · 블록</option><option value="drum">드럼</option></select></label>
   <label class="sel">탑시트<select id="sheet"><option value="none">없음</option><option value="mid">랩핑 중간에 덮기</option><option value="inline">앞 자리에서 미리 덮기</option></select></label>
   <div id="sets"></div></section>
  <section class="p"><h2>고장 만들기</h2><div class="top" style="margin:0"><button id="bBreak">필름 끊김</button><button id="bHome">원점 센서 고장</button><button id="bDoor">펜스 문 열기</button></div></section>
@@ -84,7 +82,9 @@ label.i{display:flex;gap:6px;align-items:center}
 const $=id=>document.getElementById(id);
 
 const DEF=[["ra","암 회전","rpm",5,40,1,15],["rt","턴테이블 회전","rpm",5,20,1,12],["hv","해드 상승 속도","m/min",1,8,.5,3],["hd","해드 상승 지연","초",3,30,1,12],["n2","상부 감기","회",1,5,1,2],["n3","하부 마무리 감기","회",1,5,1,2],["as","턴 시작 (가속)","초",.5,5,.5,2.5],["ae","턴 종료 (감속)","초",.5,5,.5,2.5],["fs","필름 속도 (인버터 출력)","%",10,100,1,40],["fm","필름 최고 속도 (출력 100%)","m/min",20,120,5,50],["ts","탑시트 시간","초",8,40,1,20],["cd","클램프 열림 지연","초",2,15,.5,8],["tc","열선 커팅 시간","초",.5,4,.5,2],["th","히터 접착 시간","초",.5,4,.5,2],["nb","밴드 줄 수","줄",1,5,1,3],["tb","밴딩 한 줄 시간","초",8,30,1,15],["cv","컨베이어","m/min",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
-const CFG={type:"table",sheet:"none",hand:"ccw"};DEF.forEach(d=>CFG[d[0]]=d[6]);
+const CFG={type:"table",sheet:"none",hand:"ccw",load:"box"};
+
+const LOAD={box:[1100,1100,1650],bag:[1100,1100,1400],block:[1000,1000,1150],drum:[1150,1150,1050]};DEF.forEach(d=>CFG[d[0]]=d[6]);
 
 const FW=.5,Z0=.05,BH=.05,NB=48,NF=8,RS=1.0,HOMEA=115,TA=1.5,TG=1.5,TH=.4,TE=.5,TS=1.5,CREEP=18,HOME_TMO=30;
 const STEP={WAIT:["앞 공정 대기","앞 자리의 밴딩이나 탑시트가 끝날 때까지 기다립니다.","#8b979a"],IN:["반입 · 반출","브러시로 필름 끝을 쓸며 감은 파레트를 내보내고, 암이 빠진 뒤 다음 파레트를 정위치까지 넣습니다.","#8b979a"],BOT:["하부 초기 감기","클램프가 필름 끝을 문 채로 천천히 출발합니다. 지연 시간이 지나면 클램프가 열리고 브로워가 끝을 붙여 줍니다.","#1b62b5"],UP:["올라가며 감기","높이 센서가 꼭대기를 찾을 때까지 해드가 올라갑니다.","#3fa3c6"],HOME1:["원점 정지 (탑시트 전)","저속으로 바꾼 뒤 원점 센서에서 멈춥니다.","#c98a1b"],SHEET:["탑시트 덮기","회전을 세우고 해드를 내린 뒤 시트를 덮습니다.","#7a5ba6"],TOP:["상부 감기","꼭대기를 감아 고정합니다.","#1b62b5"],DOWN:["내려오며 감기","해드가 내려오며 한 번 더 감습니다.","#3fa3c6"],BOT2:["하부 마무리 감기","아래를 정해진 횟수만큼 더 감습니다.","#1b62b5"],HOME2:["원점 정지","저속으로 바꾼 뒤 원점 센서에서 멈춥니다.","#c98a1b"],CUT:["클램프 · 커팅 · 접착","커팅 암이 들어와 누르고, 클램프가 필름을 모아 물고, 열선으로 자르고 히터로 끝을 붙입니다.","#d9542b"]};
@@ -167,21 +167,19 @@ function cutTxt(s){const t=cutT(s.c);return s.t<t.K?"1. 커팅 암이 필름을 
 let LED=[];function leds(){const tb=CFG.type==="table";$("leds").innerHTML="";LED=[...(CFG.type==="combo"?IOB:[]),...(CFG.sheet!=="none"?IOC:[]),...(tb?IOT:IOS)].map(([k,n])=>{const d=document.createElement("div");d.className="led";d.innerHTML="<i></i>"+n;$("leds").append(d);return[k,d]});$("stepcard").style.display=tb?"":"none"}
 PST.forEach((n,i)=>{const d=document.createElement("div");d.className="stp";d.innerHTML="<b>"+(i+1)+"</b> "+n;$("steps").append(d)});
 let build=()=>{};
-function reset(){sim=new Wrap(CFG);sim.onlog=log;trace.fill(0);head=0;faultBtns();leds();build()}
+function reset(){sim=new Wrap(CFG);sim.onlog=log;faultBtns();leds();build()}
 let cmpT=0;const later=()=>{clearTimeout(cmpT);cmpT=setTimeout(compare,250)};
 DEF.forEach(([k,n,u,a,b,s,d])=>{const l=document.createElement("label");l.className="set";l.innerHTML=`<span>${n}</span><output></output><input type="range" id="s_${k}" min="${a}" max="${b}" step="${s}" value="${d}">`;const i=l.children[2],f=()=>{CFG[k]=+i.value;l.children[1].textContent=i.value+" "+u+(k==="fs"?" · "+(i.value*.6).toFixed(1)+"Hz":"")};
  i.oninput=()=>{f();later()};if("LWH".includes(k)||k==="nb")i.onchange=reset;f();$("sets").append(l)});
-function avail(){$("s_ra").closest("label").style.display=CFG.type==="table"?"none":"";$("s_rt").closest("label").style.display=CFG.type==="table"?"":"none";for(const k of["s_nb","s_tb"])$(k).closest("label").style.display=CFG.type==="combo"?"":"none";$("cSheet").style.display=CFG.sheet==="none"?"none":"";$("cBand").style.display=CFG.type==="combo"?"":"none";$("dirn").textContent=(CFG.type==="table"?"턴테이블 ":"암 ")+((CFG.type==="table")===(CFG.hand==="ccw")?"반시계":"시계")+"로 회전";$("s_n3").closest("label").style.display=CFG.type==="table"?"":"none";$("s_ts").closest("label").style.display=CFG.sheet==="none"?"none":""}
-for(const k of["type","sheet","hand"])$(k).onchange=()=>{CFG[k]=$(k).value;avail();reset();later();if(k!=="sheet"&&window.CAM)CAM("all")};
+function avail(){$("s_ra").closest("label").style.display=CFG.type==="table"?"none":"";$("s_rt").closest("label").style.display=CFG.type==="table"?"":"none";for(const k of["s_nb","s_tb"])$(k).closest("label").style.display=CFG.type==="combo"?"":"none";$("cSheet").style.display=CFG.sheet==="none"?"none":"";$("cBand").style.display=CFG.type==="combo"?"":"none";$("s_n3").closest("label").style.display=CFG.type==="table"?"":"none";$("s_ts").closest("label").style.display=CFG.sheet==="none"?"none":""}
+$("load").onchange=()=>{CFG.load=$("load").value;["L","W","H"].forEach((k,i)=>{const e=$("s_"+k);e.value=LOAD[CFG.load][i];e.oninput()});reset();later()};
+for(const k of["type","sheet"])$(k).onchange=()=>{CFG[k]=$(k).value;avail();reset();later();if(k!=="sheet"&&window.CAM)CAM("all")};
 $("bRun").onclick=()=>{if(sim.alarm){if(!sim.clear()){log("고장을 먼저 풀어야 합니다","bad");return}log("알람 해제, 이어서 운전")}running=true};
 $("bStop").onclick=()=>{running=false};$("bReset").onclick=()=>{running=false;reset()};
 function faultBtns(){$("bBreak").textContent=sim.brokeFilm?"필름 잇기":"필름 끊김";$("bHome").textContent=sim.homeFault?"원점 센서 고치기":"원점 센서 고장";$("bDoor").textContent=sim.door?"펜스 문 닫기":"펜스 문 열기"}
 [["bBreak","brokeFilm"],["bHome","homeFault"],["bDoor","door"]].forEach(([b,k])=>$(b).onclick=()=>{sim[k]=!sim[k];faultBtns()});
 const TN={arm:"암 타입",table:"턴테이블",combo:"콤보 (밴딩 + 암)"},SN={none:"탑시트 없음",mid:"중간에 덮기",inline:"미리 덮기"};
 function compare(){let h="<thead><tr><th>방식</th>"+Object.values(SN).map(x=>`<th scope="col">${x}</th>`).join("")+"</tr></thead><tbody>";for(const t in TN){h+=`<tr><th scope="row">${TN[t]}</th>`;for(const s in SN){const m=measure({...CFG,type:t,sheet:s});h+=`<td class="${t===CFG.type&&s===CFG.sheet?"on":""}">${isNaN(m)?"-":(3600/m).toFixed(0)+"개 ("+m.toFixed(0)+"초)"}</td>`}h+="</tr>"}$("cmp").innerHTML=h+"</tbody>"}
-const TR=["pos","home","top","film","conv","rot","up","down","clamp","carm","heat","seal"],TB=1200;const trace=new Uint16Array(TB);let head=0,tacc=0;
-function record(dt){tacc+=dt;let b=0;TR.forEach((k,i)=>{if(sim.io[k])b|=1<<i});trace[head]|=b;if(tacc>=.1){tacc-=.1;head=(head+1)%TB;trace[head]=0}}
-function chart(){const c=$("ch"),r=devicePixelRatio||1,w=c.clientWidth,h=298;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=h*r}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='13px "Malgun Gothic",sans-serif';const x0=92,n=Math.max(1,w-x0|0);TR.forEach((k,i)=>{const y=i*24+20;g.fillStyle="#1b2528";g.fillText(IOS.find(q=>q[0]===k)[1],0,y-2);g.fillStyle="#e1e7e9";g.fillRect(x0,y,n,1);g.fillStyle=i<4?"#1b62b5":"#d9542b";for(let x=0;x<n;x++){let on=0;for(let q=Math.floor(x*TB/n),e=Math.max(q+1,Math.floor((x+1)*TB/n));q<e;q++)on|=trace[(head+1+q)%TB]&(1<<i);if(on)g.fillRect(x0+x,y-14,1,14)}})}
 let bk="";
 function ui(){const c=CFG,s=STEP[sim.st],rv=c.type==="table"?c.rt:c.ra;$("state").textContent=!running&&sim.time===0?"자동 운전을 누르면 시작합니다":(running?"":"멈춤: ")+s[0];$("why").textContent=(sim.st==="CUT"?cutTxt(sim):sim.st==="SHEET"?SHT[shP(sim.su).ph]+".":s[1])+(c.sheet==="inline"&&sim.su?" / 탑시트: "+SHT[shP(sim.su).ph]:"")+(c.type==="combo"?" / 밴딩기: "+(sim.bph>1&&sim.bph<6?(sim.q[SB(c)].b+1)+"번째 줄, ":"")+BPT[sim.bph]:"");$("alarm").style.display=sim.alarm?"block":"none";$("alarm").textContent=sim.alarm+(sim.brokeFilm||sim.homeFault||sim.door?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
  $("nCar").textContent=Math.round(sim.z*1000)+"mm";$("nRpm").textContent=(sim.relv/6).toFixed(1)+"rpm";{const o=Math.round((1-c.hv/(rv*FW))*100);$("nLift").textContent=o<0?"틈 생김 "+(-o)+"%":o+"%";$("nLift").style.color=o<0?"var(--bad)":""}const fv=c.fm*c.fs/100,str=rv*2*(c.L+c.W)/1000/fv;$("nFs").textContent=(sim.brokeFilm?0:fv*Math.min(1,sim.relv/6/rv)).toFixed(1)+"m/min · "+str.toFixed(1)+"배"+(str<1?" 느슨함":str>4?" 끊어질 위험":"");$("nFs").style.color=str<1||str>4?"var(--bad)":"";
@@ -189,7 +187,7 @@ function ui(){const c=CFG,s=STEP[sim.st],rv=c.type==="table"?c.rt:c.ra;$("state"
  const len=(sim.st==="WAIT"||sim.st==="IN"?sim.lastLen:sim.len)/str;$("nFilm").textContent=len.toFixed(1)+"m · "+(len*10.6).toFixed(0)+"g";$("nMin").textContent=sim.min()+"겹";$("nCnt").textContent=sim.cnt+"개";
  const b=sim.last,tot=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=tot?tot.toFixed(0)+"초 · "+(3600/tot).toFixed(0)+"개/h":"첫 바퀴 중";
  const key=tot+"";if(key!==bk){bk=key;$("bar").innerHTML=b?Object.entries(b).map(([k,v])=>`<i style="width:${v/tot*100}%;background:${STEP[k][2]}" title="${STEP[k][0]} ${v.toFixed(1)}초"></i>`).join(""):"";$("leg").innerHTML=b?Object.entries(b).filter(e=>e[1]>.05).map(([k,v])=>`<span><i style="background:${STEP[k][2]}"></i>${STEP[k][0]} ${v.toFixed(1)}초</span>`).join(""):"한 개를 다 감으면 여기에 나옵니다."}
- LED.forEach(([k,d])=>d.classList.toggle("on",!!sim.io[k]));if(sim.c.type==="table"){const n=pstep(sim);[...$("steps").children].forEach((d,i)=>d.classList.toggle("on",i===n))}chart()}
+ LED.forEach(([k,d])=>d.classList.toggle("on",!!sim.io[k]));if(sim.c.type==="table"){const n=pstep(sim);[...$("steps").children].forEach((d,i)=>d.classList.toggle("on",i===n))}}
 
 const T=window.THREE;let draw3=()=>{};
 if(!T)$("why").insertAdjacentHTML("afterend","<b>3D 그림을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고침하세요.</b>");
@@ -210,7 +208,21 @@ else (()=>{
  const add=(g,m,p,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o},bx=(w,h,d,m,p,x,y,z,s)=>add(new T.BoxGeometry(w,h,d),m,p,x,y,z,s),cy=(r,h,m,p,x,y,z,ax)=>{const o=add(new T.CylinderGeometry(r,r,h,28),m,p,x,y,z);if(ax==="x")o.rotation.z=Math.PI/2;if(ax==="z")o.rotation.x=Math.PI/2;return o};
  const fl=add(new T.PlaneGeometry(40,40),mat.floor,sc,0,0,0,false);fl.rotation.x=-Math.PI/2;
  const DS=()=>dist(CFG),CT=.5,TOP=3.35;let root=null,P={},slots=[];
- const BAND=M("#d6e21a",.45);
+ 
+ const CR=()=>CFG.load==="drum"?Math.min(CFG.L,CFG.W)/4000:CFG.load==="bag"?.02:0;
+ const lm={bag:M("#fff",.8,0,{map:tex(256,160,(g,w,h)=>{g.fillStyle="#ece7db";g.fillRect(0,0,w,h);g.fillStyle="#2f7d5b";g.fillRect(0,h*.3,w,h*.4);g.fillStyle="#f4f1e8";g.fillRect(w*.2,h*.42,w*.6,h*.06);g.fillRect(w*.3,h*.54,w*.4,h*.05);for(let i=0;i<500;i++){g.fillStyle="rgba(90,80,60,.06)";g.fillRect(rnd()*w,rnd()*h,3,1)}})}),
+  block:M("#cdcdc8",.95,0,{map:tex(128,64,(g,w,h)=>{g.fillStyle="#b9bab6";g.fillRect(0,0,w,h);for(let i=0;i<1500;i++){const v=140+rnd()*80|0;g.fillStyle=`rgba(${v},${v},${v-4},.5)`;g.fillRect(rnd()*w,rnd()*h,1.5,1.5)}g.strokeStyle="rgba(70,70,68,.75)";g.lineWidth=3;g.strokeRect(0,0,w,h)})}),
+  drum:M("#1f5fa8",.38,.35),lid:M("#1a5190",.4,.35),cap:M("#c4cbce",.3,.8)};
+ function stack(p,c,hx,hz,H){const top=H-.15,o=new T.Object3D,inst=(g,m,L)=>{const im=new T.InstancedMesh(g,m,L.length),k=new T.Color;L.forEach((q,i)=>{o.position.set(q[0],q[1],q[2]);o.rotation.y=q[3]||0;o.scale.set(q[4]||1,1,q[5]||1);o.updateMatrix();im.setMatrixAt(i,o.matrix);const v=.88+.12*rnd();im.setColorAt(i,k.setRGB(v,v,v))});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;p.add(im)};
+  if(c.load==="bag"){const n=Math.max(3,Math.round(top/.14)),h=top/n,a=hx*2/3,b=hz*1.2,d=hz*.8,g=new T.BoxGeometry(a,h*1.12,b,8,4,10),v=g.attributes.position;
+   for(let i=0;i<v.count;i++){const x=v.getX(i)/(a/2),y=v.getY(i)/(h*.56),z=v.getZ(i)/(b/2),f=Math.pow(Math.max(0,(1-Math.pow(Math.abs(x),8))*(1-Math.pow(Math.abs(z),10))),.45),e=1-.07*y*y;v.setXYZ(i,x*a/2*e,y*h*.56*(.74+.26*f),z*b/2*e)}g.computeVertexNormals();
+   const L=[];for(let k=0;k<n;k++){const s=k%2?-1:1,y=.15+(k+.5)*h;for(let i=0;i<3;i++)L.push([-hx+(i+.5)*a,y,s*(hz-b/2),0]);for(const q of[-1,1])L.push([q*hx/2,y,-s*(hz-d/2),Math.PI/2,d/a,hx/b])}inst(g,lm.bag,L)}
+  else if(c.load==="block"){const n=Math.max(2,Math.round(top/.2)),h=top/n,L=[],a=Math.max(2,Math.round(hx*2/.4)),b=Math.max(4,Math.round(hz*2/.2)),w=hx*2/a,d=hz*2/b,g=new T.BoxGeometry(w-.004,h-.003,d-.004),a2=Math.max(2,Math.round(hz*2/.4)),b2=Math.max(4,Math.round(hx*2/.2)),w2=hz*2/a2,d2=hx*2/b2;
+   for(let k=0;k<n;k++){const y=.15+(k+.5)*h;if(k%2)for(let i=0;i<b2;i++)for(let j=0;j<a2;j++)L.push([-hx+(i+.5)*d2,y,-hz+(j+.5)*w2,Math.PI/2,w2/w,d2/d]);else for(let i=0;i<a;i++)for(let j=0;j<b;j++)L.push([-hx+(i+.5)*w,y,-hz+(j+.5)*d])}inst(g,lm.block,L)}
+  else{const R=Math.min(hx,hz)/2-.004,n=Math.max(1,Math.round(top/.9)),h=top/n;for(let k=0;k<n;k++)for(const x of[-1,1])for(const z of[-1,1]){const X=x*(hx-R-.004),Z=z*(hz-R-.004),y=.15+k*h;cy(R*.975,h-.02,lm.drum,p,X,y+h/2,Z);for(const q of[.02,.34,.67,.98]){const t=add(new T.TorusGeometry(R*.975,.012,8,36),lm.drum,p,X,y+h*q,Z);t.rotation.x=Math.PI/2}cy(R*.94,.004,lm.lid,p,X,y+h-.012,Z);cy(.035,.016,lm.cap,p,X+R*.6,y+h-.006,Z);cy(.018,.014,lm.cap,p,X-R*.6,y+h-.006,Z)}}}
+ 
+ function ring(p,hx,hz,y,h,R,m){const q=[];for(const[sx,sz,a0]of[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]])for(let i=0;i<=(R?6:0);i++){const a=(a0+(R?i/6:.5))*Math.PI/2;q.push([sx*(hx-R)+R*Math.cos(a),sz*(hz-R)+R*Math.sin(a)])}q.push(q[0]);const v=[],ix=[];q.forEach(([x,z],i)=>{v.push(x,y-h/2,z,x,y+h/2,z);if(i)ix.push(i*2-2,i*2-1,i*2+1,i*2-2,i*2+1,i*2)});const g=new T.BufferGeometry;g.setAttribute("position",new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return add(g,m,p,0,0,0,false)}
+ const BAND=M("#d6e21a",.45),BAND2=M("#d6e21a",.45,0,{side:T.DoubleSide});
  
  function strapper(p,x){const g=new T.Group,f=mat.frame,Y=Math.max(3.03,CT+bandHome(CFG)+.45),z=-1.5;g.position.set(x,0,0);p.add(g);
   bx(1.62,.07,.62,f,g,0,.115,z);for(const a of[-1,1]){for(const b of[-.24,.24])cy(.035,.08,mat.steel,g,a*.74,.04,z+b);bx(.05,Y-.15,.5,f,g,a*.755,(Y+.15)/2,z);bx(.14,Y-.15,.05,f,g,a*.67,(Y+.15)/2,z-.22);bx(.05,Y-.15,.09,f,g,a*.6,(Y+.15)/2,z+.05);bx(.02,Y-.4,.03,mat.black,g,a*.69,(Y+.15)/2,z+.08);bx(.2,.17,.24,f,g,a*.66,Y+.08,z);cy(.05,.03,mat.steel,g,a*.69,.3,z+.08,"x")}
@@ -227,12 +239,13 @@ else (()=>{
   add(new T.TubeGeometry(new T.CatmullRomCurve3([[-.95,.12,-1.6],[-.85,.03,-1.45],[-.8,.05,-1.55],[-.66,.2,-1.62]].map(e=>new T.Vector3(...e))),30,.022,8),mat.black,g);return g}
  class Pal{constructor(p){const c=CFG,hx=c.L/2000,hz=c.W/2000,H=c.H/1000;this.g=new T.Group;p.add(this.g);
    for(let i=0;i<7;i++)bx(c.L/1000/7*.82,.02,c.W/1000,mat.wood,this.g,-hx+(i+.5)*c.L/7000,.13,0);for(const z of[-1,0,1])bx(c.L/1000,.02,.1,mat.wood,this.g,0,.01,z*(hz-.05));for(const x of[-1,0,1])for(const z of[-1,0,1])bx(.1,.1,.1,mat.wood,this.g,x*(hx-.05),.07,z*(hz-.05));
-   const n=Math.max(2,Math.round((H-.15)/.3)),h=(H-.15)/n;for(let k=0;k<n;k++){const a=k%2?3:2,b=k%2?2:3;for(let i=0;i<a;i++)for(let j=0;j<b;j++){const w=c.L/1000/a,d=c.W/1000/b;bx(w-.006,h-.004,d-.006,bm[(i+j*2+k)%3],this.g,-hx+(i+.5)*w,.15+(k+.5)*h,-hz+(j+.5)*d)}}
+   if(c.load==="box"){const n=Math.max(2,Math.round((H-.15)/.3)),h=(H-.15)/n;for(let k=0;k<n;k++){const a=k%2?3:2,b=k%2?2:3;for(let i=0;i<a;i++)for(let j=0;j<b;j++){const w=c.L/1000/a,d=c.W/1000/b;bx(w-.006,h-.004,d-.006,bm[(i+j*2+k)%3],this.g,-hx+(i+.5)*w,.15+(k+.5)*h,-hz+(j+.5)*d)}}}else stack(this.g,c,hx,hz,H);const RR=CR();
    const cs=[[hx,-hz],[hx,hz],[-hx,hz],[-hx,-hz]],N=NF*4*NB,pos=new Float32Array(N*12),nor=new Float32Array(N*12),this_col=new Float32Array(N*16),idx=[];
    for(let f=0;f<4;f++){const a=cs[f],b=cs[(f+1)%4],nx=[1,0,-1,0][f],nz=[0,1,0,-1][f],o=.007;for(let j=0;j<NF;j++)for(let q=0;q<NB;q++){const i=(f*NF+j)*NB+q;[[j,q],[j+1,q],[j+1,q+1],[j,q+1]].forEach(([u,v],e)=>{const t=u/NF,s=(i*4+e)*3,r=Math.sin(u*2.3+v*.8+f)*.11,ex=(u===NF||u===0?.0:.002)*Math.sin(v*.9+u);pos[s]=a[0]+(b[0]-a[0])*t+nx*(o+ex)+(nx?0:Math.sign(a[0]+(b[0]-a[0])*t)*(u===0||u===NF?o:0));pos[s+1]=Math.min(v*BH,H+.003);pos[s+2]=a[1]+(b[1]-a[1])*t+nz*(o+ex)+(nz?0:Math.sign(a[1]+(b[1]-a[1])*t)*(u===0||u===NF?o:0));nor[s]=nx+(nx?0:r);nor[s+1]=Math.sin(v*1.7+u)*.1;nor[s+2]=nz+(nz?0:r)});idx.push(i*4,i*4+2,i*4+1,i*4,i*4+3,i*4+2)}}
+   if(RR)for(let i=0;i<pos.length;i+=3){const x=pos[i],z=pos[i+2],ax=Math.abs(x)-(hx-RR),az=Math.abs(z)-(hz-RR);if(ax>0&&az>0){const l=Math.hypot(ax,az),m=(RR+.007)/l;pos[i]=Math.sign(x)*(hx-RR+ax*m);pos[i+2]=Math.sign(z)*(hz-RR+az*m);nor[i]=Math.sign(x)*ax/l;nor[i+2]=Math.sign(z)*az/l}}
    const G=new T.BufferGeometry;G.setAttribute("position",new T.BufferAttribute(pos,3));G.setAttribute("normal",new T.BufferAttribute(nor,3));this.col=new T.BufferAttribute(this_col,4);G.setAttribute("color",this.col);G.setIndex(idx);
    this.film=new T.Mesh(G,new T.MeshPhysicalMaterial({color:"#9fcadf",vertexColors:true,transparent:true,roughness:.13,metalness:0,clearcoat:1,clearcoatRoughness:.12,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.1}));this.film.frustumCulled=false;this.film.renderOrder=2;this.g.add(this.film);
-   const sm=new T.MeshPhysicalMaterial({color:"#d5e8f2",transparent:true,opacity:.5,roughness:.18,clearcoat:1,side:T.DoubleSide,depthWrite:false});this.sh=new T.Group;this.g.add(this.sh);bx(c.L/1000+.03,.004,c.W/1000+.03,sm,this.sh,0,H+.006,0,false);for(const s of[-1,1]){bx(.004,.16,c.W/1000+.03,sm,this.sh,s*(hx+.012),H-.075,0,false);bx(c.L/1000+.03,.16,.004,sm,this.sh,0,H-.075,s*(hz+.012),false)}this.ver=-1;this.src=null;this.bd=[];if(c.type==="combo")for(let i=0;i<c.nb;i++){const b=new T.Group,y=bandY(c,i);this.g.add(b);for(const q of[-1,1]){bx(c.L/1000+.008,.016,.003,BAND,b,0,y,q*(hz+.003),false);bx(.003,.016,c.W/1000+.008,BAND,b,q*(hx+.003),y,0,false)}bx(.05,.018,.003,BAND,b,0,y,-(hz+.0055),false);this.bd.push(b)}}
+   const sm=new T.MeshPhysicalMaterial({color:"#d5e8f2",transparent:true,opacity:.5,roughness:.18,clearcoat:1,side:T.DoubleSide,depthWrite:false});this.sh=new T.Group;this.g.add(this.sh);bx(c.L/1000+.03,.004,c.W/1000+.03,sm,this.sh,0,H+.006,0,false);for(const s of[-1,1]){bx(.004,.16,c.W/1000+.03,sm,this.sh,s*(hx+.012),H-.075,0,false);bx(c.L/1000+.03,.16,.004,sm,this.sh,0,H-.075,s*(hz+.012),false)}this.ver=-1;this.src=null;this.bd=[];if(c.type==="combo")for(let i=0;i<c.nb;i++){const b=new T.Group,y=bandY(c,i);this.g.add(b);ring(b,hx+.004,hz+.004,y,.016,CR(),BAND2);bx(.05,.018,.003,BAND,b,0,y,-(hz+.0055),false);this.bd.push(b)}}
   set(L){if(this.src===L&&this.ver===L.ver)return;this.src=L;this.ver=L.ver;this.sh.visible=L.sheet;this.bd.forEach((b,i)=>b.visible=i<L.b);const a=this.col.array;for(let i=0;i<L.cov.length;i++){const n=L.cov[i],o=n?Math.min(.86,.26+.1*n):0;for(let e=0;e<4;e++){const s=(i*4+e)*4;a[s]=a[s+1]=a[s+2]=1;a[s+3]=o}}this.col.needsUpdate=true}}
  function conveyor(p,x0,x1){const L=x1-x0,m=(x0+x1)/2;for(const s of[-1,1]){bx(L,.14,.05,mat.blue,p,m,CT-.06,s*.68);for(let x=x0+.2;x<x1;x+=1.1)bx(.07,CT-.13,.07,mat.dark,p,x,(CT-.13)/2,s*.66)}for(let x=x0+.08;x<x1-.03;x+=.125)cy(.036,1.3,mat.steel,p,x,CT-.037,0,"z");bx(.3,.2,.2,mat.dark,p,m,.24,.45);cy(.08,.26,mat.blue,p,m+.25,.24,.45,"x")}
 const ZC=.46,WH=M("#d9dedf",.5,.06),chk=M("#fff",.45,.45,{map:tex(256,256,(g,w,h)=>{g.fillStyle="#b4babc";g.fillRect(0,0,w,h);g.strokeStyle="#d9dddf";g.lineWidth=3;for(let y=0;y<16;y++)for(let x=0;x<16;x++){const f=(x+y)%2?5:-5;g.beginPath();g.moveTo(x*16+8-f,y*16+3);g.lineTo(x*16+8+f,y*16+13);g.stroke()}})});
@@ -335,7 +348,7 @@ const cap=new T.Shape;cap.moveTo(-.132,.17);cap.bezierCurveTo(-.115,.25,-.06,.30
   const s=sim,c=CFG,rad=Math.PI/180,H=c.H/1000;if(P.arm)P.arm.rotation.y=-s.arm.a*rad;P.table.rotation.y=s.tab.a*rad;P.car.position.y=CT+s.z;P.roll.rotation.y=-s.len*7-s.rel*.05;
   slots.forEach((p,j)=>{const i=j===4?-1:j,L=j===4?fresh:s.q[i],x=(i-2+s.p)*DS();p.g.visible=!L.none&&x>-P.xl&&x<4.4;p.g.position.set(x,CT,0);p.g.rotation.y=i===2&&s.st!=="IN"&&s.st!=="WAIT"?s.tab.a*rad:0;p.set(L)});
   const G=geo(c),th=(G.A+s.arm.a)*rad,sx=(G.R-G.O)*Math.cos(th),sz=(G.R-G.O)*Math.sin(th),act=!["IN","WAIT"].includes(s.st)&&!s.cut&&!s.brokeFilm;P.web.visible=act;
-  if(act){const i=s.k%4,q=[[1,-1],[1,1],[-1,1],[-1,-1]][i],a=s.tab.a*rad,lx=q[0]*(c.L/2000+.006),lz=q[1]*(c.W/2000+.006),px=lx*Math.cos(a)+lz*Math.sin(a),pz=-lx*Math.sin(a)+lz*Math.cos(a),y=CT+s.z,g=P.web.geometry,d=g.attributes.position.array,tp=Math.min(FW,Math.max(.05,FW));let ex=px,ez=pz;P.web2.visible=false;
+  if(act){const i=s.k%4,q=[[1,-1],[1,1],[-1,1],[-1,-1]][i],a=s.tab.a*rad,ci=CR()*.293,lx=q[0]*(c.L/2000+.006-ci),lz=q[1]*(c.W/2000+.006-ci),px=lx*Math.cos(a)+lz*Math.sin(a),pz=-lx*Math.sin(a)+lz*Math.cos(a),y=CT+s.z,g=P.web.geometry,d=g.attributes.position.array,tp=Math.min(FW,Math.max(.05,FW));let ex=px,ez=pz;P.web2.visible=false;
    
    if(s.st==="CUT"){const[ax,az,al,av]=P.ag,t=Math.PI/2*ease(s.t/cutT(c).ta),bx0=ax+al*Math.cos(t)+av*Math.sin(t),bz=az-al*Math.sin(t)+av*Math.cos(t),u=(bx0-sx)/(px-sx);if(u>0&&u<1&&bz<sz+(pz-sz)*u){ex=bx0;ez=bz-.004;P.web2.visible=true;const e=P.web2.geometry;e.attributes.position.array.set([ex,y,ez,px,y+.03,pz,px,y+tp-.03,pz,ex,y+FW,ez]);e.attributes.position.needsUpdate=true;e.computeVertexNormals()}P.bend=[ex,ez]}
    d.set([sx,y,sz,ex,y+.02,ez,ex,y+tp-.02,ez,sx,y+FW,sz]);g.attributes.position.needsUpdate=true;g.computeVertexNormals()}else P.web2.visible=false;
@@ -353,10 +366,10 @@ const cap=new T.Shape;cap.moveTo(-.132,.17);cap.bezierCurveTo(-.115,.25,-.06,.30
   R.render(sc,cam)};
  window.PARTS=()=>P;window.CAM=(k)=>{to=[...(vw(k)||k)];o=[...to]}
 })();
-$("type").value=CFG.type;$("sheet").value=CFG.sheet;$("hand").value=CFG.hand;avail();reset();compare();if(window.CAM)CAM("all");
-let last=0,acc=0,uiT=0;function frame(t){const d=Math.min(.05,(t-last)/1000);last=t;if(running){acc+=d*$("speed").value;const D=.01;while(acc>=D){acc-=D;sim.tick(D);record(D)}}draw3();if(t-uiT>80){uiT=t;ui()}requestAnimationFrame(frame)}
+$("type").value=CFG.type;$("sheet").value=CFG.sheet;$("load").value=CFG.load;avail();reset();compare();if(window.CAM)CAM("all");
+let last=0,acc=0,uiT=0;function frame(t){const d=Math.min(.05,(t-last)/1000);last=t;if(running){acc+=d*$("speed").value;const D=.01;while(acc>=D){acc-=D;sim.tick(D)}}draw3();if(t-uiT>80){uiT=t;ui()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(T&&!matchMedia("(prefers-reduced-motion: reduce)").matches)running=true;
-window.SIM={get s(){return sim},Wrap,CFG,measure,run(n){for(let i=0;i<n*100;i++){sim.tick(.01);record(.01)}return sim.st}};
+window.SIM={get s(){return sim},Wrap,CFG,measure,run(n){for(let i=0;i<n*100;i++){sim.tick(.01)}return sim.st}};
 </script>
 </body></html>
