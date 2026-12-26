@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sjcontrol.github.io/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://sjcontrol.github.io/simulator.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://sjcontrol.github.io/banding.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://sjcontrol.github.io/case1.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://sjcontrol.github.io/case2.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/service.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/cases.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/simulator.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/banding.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/process.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/contact.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/case1.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sjcontrol.github.io/case2.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
