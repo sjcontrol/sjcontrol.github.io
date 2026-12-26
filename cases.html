@@ -79,7 +79,7 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
 .tabs a{padding:12px 24px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a:hover{color:var(--blue)}.tabs a[aria-current]{color:var(--navy);border-color:var(--navy)}
 .g{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px}
-.g img{width:100%;height:clamp(240px,calc(100vh - 480px),460px);object-fit:cover;border-radius:4px;background:var(--line)}
+.g img{width:100%;height:clamp(200px,calc((100vh - 480px + 60px)/var(--r,1) - 60px),460px);object-fit:cover;border-radius:4px;background:var(--line)}
 .g b{display:block;font-size:20px;line-height:32px;font-weight:600;margin-top:10px}
 .g span{display:block;font-size:16px;color:var(--blue)}
 .g a:hover b{color:var(--blue)}.g a:hover span{text-decoration:underline;text-underline-offset:4px}
@@ -115,7 +115,7 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
   .page{padding-top:26px;padding-bottom:26px}footer{padding-top:10px;padding-bottom:10px}h1{font-size:32px}
   .hero{padding-top:16px;padding-bottom:16px}.facts{padding-top:16px;padding-bottom:16px}
   .two{margin-top:16px}.rows>div{padding:9px 0}.rows h2{font-size:21px}.equip{padding:18px 26px}.equip dl>div{padding:8px 0}
-  .tabs{margin:10px 0 18px}.g img{height:clamp(200px,calc(100vh - 420px),460px)}.steps{margin-top:30px}.next{margin-top:34px;padding:20px 28px}
+  .tabs{margin:10px 0 18px}.g img{height:clamp(180px,calc((100vh - 360px)/var(--r,1) - 60px),460px)}.steps{margin-top:30px}.next{margin-top:34px;padding:20px 28px}
   .case h1{font-size:28px;margin:4px 0 8px}.case .lead,.case li{font-size:16px;line-height:25px}.case li{padding:4px 0}.case h2{margin:12px 0 4px}.case .ph{gap:10px 14px}.case .ph img{height:calc((100vh - 320px)/2)}
 }
 @media (max-width:1240px){.hero .t{width:42vw}.hero h1{font-size:5vw}.hero video{width:54vw}.two{gap:40px}.case{gap:36px}.steps b{font-size:19px}}
@@ -144,7 +144,11 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
 <body>
 <header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header>
 <main>
-<div class="page"><h1>작업 사례</h1><nav class="tabs" aria-label="작업 사례 고르기"><a href="#band">밴딩기</a><a href="#wrap">랩핑기</a><a href="#panel">판넬 제작</a><a href="#video">동영상</a></nav><section data-t="band" aria-label="밴딩기"><ul class="g four" style="--n:4"><li><a href="case1.html"><img src="work2.jpg" alt="밴딩기 설비"><b>밴딩기 설비</b><span>작업 내용 보기 →</span></a></li><li><img src="work6.jpg" alt="2단 적재 밴딩"><b>2단 적재 밴딩</b></li><li><img src="work8.jpg" alt="팔레트 이송 라인"><b>팔레트 이송 라인</b></li><li><a href="case1.html"><img src="work9.jpg" alt="터치 조작반"><b>터치 조작반</b><span>작업 내용 보기 →</span></a></li></ul></section><section data-t="wrap" aria-label="랩핑기"><ul class="g" style="--n:3"><li><img src="work1.jpg" alt="랩핑기 이송 라인"><b>랩핑기 이송 라인</b></li><li><img src="work7.jpg" alt="랩핑기 현장 설치"><b>랩핑기 현장 설치</b></li><li><img src="work5.jpg" alt="모터 속도 제어반"><b>모터 속도 제어반</b></li></ul></section><section data-t="panel" aria-label="판넬 제작"><ul class="g" style="--n:3"><li><a href="case2.html"><img src="work4.jpg" alt="PLC 제어반"><b>PLC 제어반</b><span>작업 내용 보기 →</span></a></li><li><a href="case1.html"><img src="work10.jpg" alt="인버터 제어반"><b>인버터 제어반</b><span>작업 내용 보기 →</span></a></li><li><a href="case1.html"><img src="work11.jpg" alt="단자 배선"><b>단자 배선</b><span>작업 내용 보기 →</span></a></li></ul></section><section data-t="video" aria-label="동영상"><div class="vid"><video muted loop playsinline preload="none" poster="field_poster.jpg" aria-label="랩핑기와 밴딩기가 돌아가는 현장 영상"><source src="field.mp4" type="video/mp4"></video>
+<div class="page"><h1>작업 사례</h1><!--사례 시작--><nav class="tabs" aria-label="작업 사례 고르기"><a href="#band">밴딩기</a><a href="#wrap">랩핑기</a><a href="#panel">판넬 제작</a><a href="#video">동영상</a></nav>
+<section data-t="band" aria-label="밴딩기"><ul class="g four" style="--n:4;--r:1"><li><a href="case1.html"><img src="p_bbadb90c74.jpg" alt="밴딩기 설비"><b>밴딩기 설비</b><span>작업 내용 보기 →</span></a></li><li><img src="p_d4425bd8a0.jpg" alt="2단 적재 밴딩"><b>2단 적재 밴딩</b></li><li><img src="p_c136a125be.jpg" alt="팔레트 이송 라인"><b>팔레트 이송 라인</b></li><li><a href="case1.html"><img src="p_5b5fd0bea3.jpg" alt="터치 조작반"><b>터치 조작반</b><span>작업 내용 보기 →</span></a></li></ul></section>
+<section data-t="wrap" aria-label="랩핑기"><ul class="g" style="--n:3;--r:1"><li><img src="p_e3c3515690.jpg" alt="랩핑기 이송 라인"><b>랩핑기 이송 라인</b></li><li><img src="p_b92faab21e.jpg" alt="랩핑기 현장 설치"><b>랩핑기 현장 설치</b></li><li><img src="p_c2e591f3ef.jpg" alt="모터 속도 제어반"><b>모터 속도 제어반</b></li></ul></section>
+<section data-t="panel" aria-label="판넬 제작"><ul class="g" style="--n:3;--r:1"><li><a href="case2.html"><img src="p_341bad2ec4.jpg" alt="PLC 제어반"><b>PLC 제어반</b><span>작업 내용 보기 →</span></a></li><li><a href="case1.html"><img src="p_c9d7499a8a.jpg" alt="인버터 제어반"><b>인버터 제어반</b><span>작업 내용 보기 →</span></a></li><li><a href="case1.html"><img src="p_ede6e5edd8.jpg" alt="단자 배선"><b>단자 배선</b><span>작업 내용 보기 →</span></a></li></ul></section>
+<!--사례 끝--><section data-t="video" aria-label="동영상"><div class="vid"><video muted loop playsinline preload="none" poster="field_poster.jpg" aria-label="랩핑기와 밴딩기가 돌아가는 현장 영상"><source src="field.mp4" type="video/mp4"></video>
 <button type="button" aria-label="동영상 재생"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#fff"/><path d="M36 28L62 44L36 60Z" fill="#12305a"/></svg></button></div></section></div>
 </main>
 <footer><b>에스제이제어</b><span>대표 이상진</span><span>사업자등록번호 364-11-02039</span><a href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">네이버 블로그</a></footer>
@@ -152,7 +156,7 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
 (function () {
   var S = [].slice.call(document.querySelectorAll('[data-t]')), A = [].slice.call(document.querySelectorAll('.tabs a')), b = document.querySelector('.vid'), f = b.querySelector('video');
   function show() {
-    var t = location.hash.slice(1); if (!S.some(function (s) { return s.dataset.t === t; })) t = 'band';
+    var t = location.hash.slice(1); if (!S.some(function (s) { return s.dataset.t === t; })) t = S[0].dataset.t;
     S.forEach(function (s) { s.hidden = s.dataset.t !== t; });
     A.forEach(function (a) { if (a.hash === '#' + t) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     if (t !== 'video') f.pause();

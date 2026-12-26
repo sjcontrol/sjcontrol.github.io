@@ -87,17 +87,20 @@ body>main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:20px va
 #keep,#why{display:none}
 #view{height:auto;min-height:420px;border-radius:4px}
 #hud{left:16px;top:16px;padding:8px 16px}#state{font-size:20px;color:var(--navy)}
-#go{position:absolute;left:16px;bottom:16px;min-height:48px;padding:8px 26px;font-size:18px;font-weight:600;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:4px}
-.ctl{display:flex;flex-direction:column;gap:22px;overflow:auto;padding:3px}
+.run{position:absolute;left:16px;bottom:16px;display:flex;gap:8px}
+.run button{min-height:52px;min-width:112px;font-size:19px;font-weight:600;border-radius:4px;border:0;background:#17863f;color:#fff}
+.run button:hover{background:#0f6e32}
+.run #stop{background:#c92a2a}.run #stop:hover{background:#a51f1f}
+.run button:disabled{opacity:.62;cursor:default;pointer-events:none}
+.ctl{display:flex;flex-direction:column;gap:18px;overflow:auto;padding:3px}
 .ctl h1{font-size:26px;line-height:36px;font-weight:700;color:var(--navy);margin:0}
 .ctl h2{font-size:16px;font-weight:600;color:var(--soft);margin:0 0 8px}
 .pick{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
-.pick button,.pick a{display:block;text-align:center;text-decoration:none;min-height:48px;padding:9px 6px;font-size:17px;line-height:28px;font-weight:600;color:var(--navy);background:#fff;border:1px solid #a9b6c4;border-radius:4px}
-.pick button:hover,.pick a:hover{border-color:var(--navy);background:#fff}
-.pick [aria-pressed=true],.pick [aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
-.size summary{cursor:pointer;color:var(--ink);padding:4px 0}.size summary b{font-weight:600}
-.size .set{font-size:16px;margin:10px 0 0}
-.ctl .ask{background:var(--blue);font-size:19px;font-weight:600;padding:15px;border-radius:4px;margin-top:auto}.ctl .ask:hover{background:var(--navy)}
+.pick button,.pick a{display:block;text-align:center;text-decoration:none;min-height:48px;padding:9px 6px;font-size:17px;line-height:28px;font-weight:600;color:#1c4a80;background:#dfeaf7;border:1px solid #dfeaf7;border-radius:4px}
+.pick button:hover,.pick a:hover{border-color:var(--blue);background:#cfe0f3}
+.pick [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pick [aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ctl .ask{background:var(--navy);font-size:19px;font-weight:600;padding:15px;border-radius:4px;margin-top:auto}.ctl .ask:hover{background:var(--blue)}
 @media (max-width:860px){
   html,body{height:auto}
   body>main{display:flex;flex-direction:column;gap:14px;padding:0 20px 18px}
@@ -105,22 +108,22 @@ body>main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:20px va
   .ctl{gap:12px;overflow:visible}.ctl h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .ctl h2{font-size:15px;margin-bottom:4px}
   .pick button,.pick a{min-height:44px;padding:7px 4px;font-size:16px}
-  #hud{left:12px;top:12px;padding:5px 12px}#state{font-size:17px}#go{left:12px;bottom:12px;min-height:44px;font-size:16px;padding:6px 20px}
+  #hud{left:12px;top:12px;padding:5px 12px}#state{font-size:17px}.run{left:12px;bottom:12px}.run button{min-height:46px;min-width:92px;font-size:17px}
 }
 </style>
 </head>
 <body><header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header><main>
 <div id="view"><div id="hud"><div id="state" aria-live="polite"></div><div id="why"></div><div id="alarm" role="alert"></div></div>
-  <button type="button" id="go">멈춤</button></div>
+  <div class="run"><button type="button" id="go">시작</button><button type="button" id="stop">정지</button></div></div>
 <div class="ctl"><h1>밴딩기 돌려 보기</h1><nav class="pick" style="--n:2" aria-label="시뮬레이터 고르기"><a href="simulator.html">랩핑기</a><a href="banding.html" aria-current=page>밴딩기</a></nav>
 <div><h2>기계</h2><div class="pick" id="gKind" style="--n:3"><button type="button" data-v="h">수평</button><button type="button" data-v="s">사이드</button><button type="button" data-v="o">오버헤드</button></div></div><div><h2>붙이는 방식</h2><div class="pick" id="gType" style="--n:2"><button type="button" data-v="heat">히터식</button><button type="button" data-v="fric">마찰식</button></div></div>
 <div><h2>적재물</h2><div class="pick" id="gLoad" style="--n:4"><button type="button" data-v="box">박스</button><button type="button" data-v="bag">포대</button><button type="button" data-v="block">블록</button><button type="button" data-v="drum">드럼</button></div></div>
-<details class="size"><summary>크기 <b id="szT"></b> mm · 바꾸기</summary><div id="szB"></div></details>
+
 <a class="ask" target="_blank" rel="noopener">이 조건으로 견적 요청</a></div>
 <div id="keep" aria-hidden="true"><div id="cams"><button data-c="band" id="cBandF" aria-pressed="false">밴드 따라가기</button><button data-c="all">전체</button><button data-c="head">해드</button><button data-c="arch" id="cArch">하부 아치</button><button data-c="back">뒤에서</button><button data-c="top">위에서</button></div>
 <div class="top"><h1>밴딩기 시뮬레이터</h1>
  <button id="bRun">자동 운전</button><button id="bStop">정지</button><button id="bReset">처음부터</button>
- <label class="i">빠르기 <select id="speed"><option value=".3">느리게</option><option value="1" selected>실제 속도</option><option value="3">3배</option><option value="8">8배</option></select></label></div>
+ <label class="i">빠르기 <select id="speed"><option value="1.5" selected>1.5배</option></select></label></div>
 <div class="seg k3" id="kind"><button data-k="h">수평</button><button data-k="s">사이드</button><button data-k="o">오버헤드</button></div>
 <div class="seg" id="type"><button data-t="heat">히터식</button><button data-t="fric">마찰식</button></div>
 <div class="grid">
@@ -144,7 +147,7 @@ body>main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:20px va
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["bw","밴드 폭","mm",12,19,3.5,15.5],["bt","밴드 두께","mm",.5,1,.05,.7],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["at","하부 아치 이동 시간","초",.5,4,.1,1.5],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1100],["W","파레트 폭","mm",800,1200,50,1100],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
+const DEF=[["nb","밴드 줄 수","줄",1,5,1,3],["bw","밴드 폭","mm",12,19,3.5,15.5],["bt","밴드 두께","mm",.5,1,.05,.7],["tk","밴드 장력","kg",15,150,5,50],["fv","송출 · 되감기 속도","m/초",.5,5,.5,1.5],["hm","히터로 녹이는 시간","초",.1,1.5,.05,.35],["hc","식힘 시간","초",.5,4,.1,1.5],["vt","마찰 시간","초",.1,1.5,.05,.4],["vc","식힘 시간","초",.5,4,.1,1.5],["av","아치 이동 속도","m/분",3,20,1,9],["at","하부 아치 이동 시간","초",.5,4,.1,1.5],["cv","컨베이어","m/분",6,30,1,18],["L","파레트 길이","mm",800,1200,50,1200],["W","파레트 폭","mm",800,1200,50,1200],["H","적재물 높이 (파레트 포함)","mm",800,2200,50,1650]];
 const CFG={kind:"h",type:"heat",load:"box"};
 
 
@@ -153,7 +156,7 @@ const DIST=2.4,RETRY=3;
 const PER=c=>c.kind==="h"?6.18:2*(1.56+c.H/1000+.1),GIRTH=c=>c.kind==="h"?2*(c.L+c.W)/1000:2*(c.W+c.H-110)/1000;
 
 const stopX=(c,i)=>c.kind==="h"?0:c.L/1000*((Math.min(i,c.nb-1)+.5)/c.nb-.5);
-const LOAD={box:[1100,1100,1650],bag:[1100,1100,1400],block:[1000,1000,1150],drum:[1150,1150,1050]};
+const LOAD={box:[1200,1200,1650],bag:[1200,1200,1400],block:[1200,1200,1150],drum:[1200,1200,1050]};
 const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 const bandHome=c=>Math.max(c.H/1000+.25,1.9),bandY=(c,i)=>.15+(c.H/1000-.15)*(1-(i+.5)/c.nb);
 
@@ -230,7 +233,7 @@ function faultBtns(){$("bJam").textContent=sim.jam?"걸린 밴드 빼기":"밴�
 [["bJam","jam"],["bEmpty","empty"],["bBad","bad"]].forEach(([b,k])=>$(b).onclick=()=>{sim[k]=!sim[k];faultBtns()});
 function compare(){const r={};for(const t of["heat","fric"]){r[t]=measure({...CFG,type:t});for(const k in KN)r[t][k]=(3600/measure({...CFG,type:t,kind:k}).cyc).toFixed(0)+"개"}const row=(n,a,b)=>`<tr><th scope="row">${n}</th><td class="${heat()?"on":""}">${a}</td><td class="${heat()?"":"on"}">${b}</td></tr>`;
  $("cmp").innerHTML=`<thead><tr><th></th><th scope="col">히터식</th><th scope="col">마찰식</th></tr></thead><tbody>`+row("붙이는 방법","달군 히터로 녹여서 누름","빠르게 비벼 생기는 열")+row("쓰는 밴드","PP","PP, PET")+row("최대 장력 (참고값)","70kg","PP 120kg, PET 150kg")+row("예열","필요","필요 없음")+row("한 줄 묶는 시간",r.heat.line.toFixed(1)+"초",r.fric.line.toFixed(1)+"초")+Object.keys(KN).map(k=>row(KN[k]+" 시간당 파레트"+(k===CFG.kind?" (지금)":""),r.heat[k],r.fric[k])).join("")+"</tbody>"}
-function ui(){const c=CFG,s=sim,p=s.pose,L=s.q[1];$("state").textContent=!running&&s.time===0?"자동 운전을 누르면 시작합니다":(running?"":"멈춤: ")+tx(s.st,0);$("why").textContent=(["IN","ARCH","ARCR","STEP"].includes(s.st)?"":Math.min(L.b+1,c.nb)+"번째 줄: ")+tx(s.st,1)+(["FEED","MISS"].includes(s.st)?" (나간 밴드 "+(PER(c)*(s.st==="FEED"?s.u:.75*(1-s.u))).toFixed(1)+" / "+PER(c).toFixed(1)+"m)":s.st==="REV"?" (되감은 밴드 "+(p.rev*Math.max(.1,PER(c)-GIRTH(c))).toFixed(2)+"m)":"");$("alarm").style.display=s.alarm?"block":"none";$("alarm").textContent=s.alarm+(s.jam||s.empty||s.bad?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
+function ui(){const c=CFG,s=sim,p=s.pose,L=s.q[1];$("state").textContent=!running&&s.time===0?"시작을 누르면 돌아갑니다":(running?"":"멈춤: ")+tx(s.st,0);$("why").textContent=(["IN","ARCH","ARCR","STEP"].includes(s.st)?"":Math.min(L.b+1,c.nb)+"번째 줄: ")+tx(s.st,1)+(["FEED","MISS"].includes(s.st)?" (나간 밴드 "+(PER(c)*(s.st==="FEED"?s.u:.75*(1-s.u))).toFixed(1)+" / "+PER(c).toFixed(1)+"m)":s.st==="REV"?" (되감은 밴드 "+(p.rev*Math.max(.1,PER(c)-GIRTH(c))).toFixed(2)+"m)":"");$("alarm").style.display=s.alarm?"block":"none";$("alarm").textContent=s.alarm+(s.jam||s.empty||s.bad?" · 고장을 풀고 자동 운전을 누르세요":" · 자동 운전을 누르세요");
  $("nT").textContent=Math.round(tkg(s))+"kg";$("nY").textContent=c.kind==="h"?Math.round(s.by*1000)+"mm":s.la>.98?"파레트 밑":s.la<.02?"뒤로 빠짐":"움직이는 중";$("nB").textContent=(s.st==="IN"?c.nb:L.b)+" / "+c.nb+"줄";$("nLine").textContent=s.lastLine?s.lastLine.toFixed(1)+"초":"첫 줄 중";
  const b=s.last,t=b?Object.values(b).reduce((x,y)=>x+y,0):0;$("nCyc").textContent=t&&s.cnt>1?t.toFixed(0)+"초 · "+(3600/t).toFixed(0)+"개/h":"첫 파레트 중";$("nUse").textContent=((GIRTH(c)+.1)*c.nb).toFixed(1)+"m";$("nUseL").textContent="파레트 1개 밴드 사용량 (폭 "+c.bw+"mm · 두께 "+c.bt+"mm, 줄마다 겹침 10cm 더함)";$("nCnt").textContent=s.cnt+"개";
  LED.forEach(([k,d])=>d.classList.toggle("on",!!s.io[k]));STP.forEach(([k,d])=>d.classList.toggle("on",k===s.st||s.st==="MISS"&&k==="FEED"))}
@@ -426,25 +429,24 @@ else (()=>{
  window.PARTS=()=>P;window.CAM=k=>{if(k==="band"){fst="";setFollow(true);man=false;lt0=to[0];o=[...to];return}if(fol)setFollow(false);to=[...(VW[CFG.kind][k]||k)];o=[...to]}
 })();
 $("load").value=CFG.load;setType(CFG.type);setKind(CFG.kind);compare();
-let last=0,acc=0,uiT=0;function frame(t){const d=Math.min(.05,(t-last)/1000);last=t;if(running){acc+=d*$("speed").value;const D=.01;while(acc>=D){acc-=D;sim.tick(D)}}draw3();if(t-uiT>80){uiT=t;ui()}requestAnimationFrame(frame)}
+let last=0,acc=0,uiT=0;function frame(t){const d=Math.min(.5,(t-last)/1000);last=t;if(running){acc+=d*$("speed").value;const D=.01;while(acc>=D){acc-=D;sim.tick(D)}}draw3();if(t-uiT>80){uiT=t;ui()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 document.querySelectorAll(".ask").forEach(a=>{const f=()=>{const m=measure(CFG).cyc;a.href="https://script.google.com/macros/s/AKfycby0qGKwaoN_d_uz-lbzF1T8ery64U-xjDa7rlcZoF9Hyx9Sje-u5PHOowkCDEcTn9DS/exec?req=1&sm="+["strap",CFG.kind,CFG.type,CFG.load,CFG.L,CFG.W,CFG.H,CFG.nb,Math.round(3600/m)].join("-")};for(const e of["pointerdown","focus","mouseenter","click"])a.addEventListener(e,f);f()});
-if(T&&!matchMedia("(prefers-reduced-motion: reduce)").matches)running=true;
+
 window.SIM={get s(){return sim},Strap,CFG,measure,setType,setKind,to(st,u=.5){let n=0;while(sim.st!==st&&n++<60000)sim.tick(.01);const D=dur(CFG,st);while(sim.st===st&&sim.t<D*u-.01)sim.tick(.01);return sim.st}};
 </script>
 <script>
 (function () {
   var q = function (x) { return document.getElementById(x); };
   function mark(id, v) { [].forEach.call(q(id).children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); }
-  function pick(id, get, set) { mark(id, get()); q(id).onclick = function (e) { var v = e.target.dataset.v; if (!v || v === get()) return; set(v); mark(id, get()); size(); running = true; }; }
-  function size() { q('szT').textContent = [CFG.L, CFG.W, CFG.H].join(' × '); }
+  function pick(id, get, set) { mark(id, get()); q(id).onclick = function (e) { var v = e.target.dataset.v; if (!v || v === get()) return; set(v); mark(id, get()); running = false; go(); }; }
   function sel(id, v) { q(id).value = v; q(id).onchange(); }
   pick('gKind', function () { return CFG.kind; }, setKind); pick('gType', function () { return CFG.type; }, setType);
   pick('gLoad', function () { return CFG.load; }, function (v) { sel('load', v); });
-  ['L','W','H'].forEach(function (k) { var i = q('s_' + k); q('szB').append(i.closest('label')); i.addEventListener('input', size); });
-  size();
-  q('go').onclick = function () { if (running) q('bStop').click(); else q('bRun').click(); go(); };
-  function go() { q('go').textContent = running ? '멈춤' : '다시 돌리기'; }
+  q('go').onclick = function () { q('bRun').click(); go(); };
+  q('stop').onclick = function () { q('bStop').click(); go(); };
+  function go() { q('go').disabled = running; q('stop').disabled = !running; }
+  go();
   setInterval(go, 300);
 })();
 </script>
