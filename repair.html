@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랩핑기 · 밴딩기 고장 점검과 개조 | 에스제이제어</title>
+<meta name="description" content="랩핑기 필름이 끊어질 때, 밴딩기 밴드가 걸리거나 안 붙을 때 원인과 점검할 곳, 점검 순서. 오래된 랩핑기 PLC · 터치 개조 안내.">
+<link rel="canonical" href="https://sjcontrol.github.io/repair.html">
+<meta property="og:title" content="랩핑기 · 밴딩기 고장 점검과 개조 | 에스제이제어">
+<meta property="og:description" content="랩핑기 필름이 끊어질 때, 밴딩기 밴드가 걸리거나 안 붙을 때 원인과 점검할 곳, 점검 순서. 오래된 랩핑기 PLC · 터치 개조 안내.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sjcontrol.github.io/repair.html">
+<meta property="og:image" content="https://sjcontrol.github.io/bg.jpg">
+<link rel="icon" href="logo_navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@view-transition{navigation:auto}
+:root{--navy:#12305a;--key:#ffd21f;--keyh:#f2bf00;--blue:#1b62b5;--ink:#14202e;--soft:#55626f;--line:#d3dae2;--pale:#f3f5f8;--hero:#e5e8ef;--on:#c9d6e6;--pad:max(24px,calc((100vw - 1320px)/2));--hh:88px}
+.h-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;height:var(--hh);padding:0 var(--pad);font-size:18px;line-height:28px;color:var(--ink);view-transition-name:head}
+.h-top a{color:inherit;text-decoration:none}
+.h-top .h-brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:26px;font-weight:600;letter-spacing:-.01em}
+.h-brand img{width:48px;height:48px}
+.h-nav{display:flex;align-items:center;gap:40px}
+.h-nav a:not(.h-ask){line-height:calc(var(--hh) - 1px);border-bottom:3px solid transparent;height:var(--hh)}
+.h-nav a:not(.h-ask):hover{color:var(--blue)}
+.h-nav a[aria-current]:not(.h-ask){color:var(--navy);font-weight:600;border-color:var(--navy)}
+.h-top .h-ask{padding:12px 26px;border-radius:14px;background:var(--key);color:var(--ink);font-weight:600}
+.h-top .h-ask:hover,.h-top .h-ask[aria-current]{background:var(--keyh)}
+.h-menu{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:1100px){.h-nav{gap:20px}.h-top{font-size:17px}.h-top .h-ask{padding:12px 18px}}
+@media (max-width:860px){
+  :root{--pad:20px;--hh:64px}
+  .h-top .h-brand{font-size:22px}.h-brand img{width:40px;height:40px}
+  .h-nav{display:none}.h-menu{display:block}
+  .h-menu summary{list-style:none;cursor:pointer;font-weight:600;color:var(--navy);padding:14px 0 14px 20px}
+  .h-menu summary::-webkit-details-marker{display:none}
+  .h-menu div{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);padding:0 20px 12px}
+  .h-menu a{display:block;padding:14px 0;border-top:1px solid var(--line);font-weight:500}
+  .h-menu a[aria-current]{color:var(--blue);font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"IBM Plex Sans KR",sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.67;word-break:keep-all;overflow-wrap:break-word;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+.btn{display:inline-block;padding:14px 28px;border-radius:14px;border:1.5px solid var(--key);background:var(--key);color:var(--ink);font-weight:600;line-height:28px;white-space:nowrap}
+.btn:hover{background:var(--keyh);border-color:var(--keyh)}
+.btn.w{position:relative;overflow:hidden;background:#fff;color:var(--navy);border-color:var(--navy)}.btn.w::before{content:"";position:absolute;left:0;top:0;border:7px solid;border-color:var(--keyh) transparent transparent var(--keyh)}
+.btn.w:hover{background:var(--navy);color:#fff}
+.page{flex:1;padding:52px var(--pad)}
+h1{font-size:40px;line-height:1.35;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+h2{font-size:24px;line-height:1.46;font-weight:600;letter-spacing:-.01em}
+footer{padding:18px var(--pad);display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px;color:var(--soft);border-top:1px solid var(--line);background:#fff}
+footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--blue)}
+
+.hero{flex:1;background:var(--hero);padding:36px 0 36px var(--pad);display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero .t{flex:none;width:500px}
+.hero h1{font-size:64px;line-height:1.25;letter-spacing:-.025em}
+.hero p{margin:24px 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero video{flex:none;width:min(57vw,1120px,calc((100vh - 290px)*16/9));aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.facts{background:var(--navy);color:#fff;padding:26px var(--pad);display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.facts dt{font-size:16px;line-height:26px;color:var(--on)}.facts dd{font-size:20px;line-height:32px;font-weight:600}
+
+.two{display:grid;grid-template-columns:1.7fr 1fr;gap:72px;margin-top:32px;align-items:start}
+.rows>div{border-top:1px solid var(--line);padding:19px 0}
+.rows h2{color:var(--ink)}.rows p{color:var(--soft);margin-top:2px}
+.equip{background:var(--pale);padding:28px 32px}
+.equip h2{color:var(--navy);margin-bottom:12px}
+.equip dl>div{border-top:1px solid var(--line);padding:14px 0}.equip dt{font-size:16px;color:var(--soft)}.equip dd{font-weight:600}
+
+.tabs{display:flex;gap:8px;margin:24px 0 28px;border-bottom:1px solid var(--line)}
+.tabs a{padding:12px 24px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a:hover{color:var(--blue)}.tabs a[aria-current]{color:var(--navy);border-color:var(--navy)}
+.g{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px}
+.g img{width:100%;height:clamp(200px,calc((100vh - 480px + 60px)/var(--r,1) - 60px),460px);object-fit:cover;border-radius:4px;background:var(--line)}
+.g b{display:block;font-size:20px;line-height:32px;font-weight:600;margin-top:10px}
+.g span{display:block;font-size:16px;color:var(--blue)}
+.g a:hover b{color:var(--blue)}.g a:hover span{text-decoration:underline;text-underline-offset:4px}
+.vid{position:relative;width:min(100%,calc((100vh - 430px)*16/9));min-width:min(100%,560px);margin:0 auto;border-radius:4px;overflow:hidden}
+.vid video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0c213f}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.vid svg{width:88px;height:88px}.vid.on button{display:none}
+
+.fix{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;align-items:start}
+.fix h2{font-size:28px;color:var(--navy)}.fix .lead{color:var(--soft);margin:6px 0 20px}
+.fix table{width:100%;border-collapse:collapse;text-align:left}
+.fix th,.fix td{border-top:1px solid var(--line);padding:13px 16px 13px 0;vertical-align:top}
+.fix thead th{border-top:0;border-bottom:2px solid var(--navy);font-size:16px;font-weight:600;color:var(--soft);padding:8px 16px 8px 0}
+.fix tbody th{font-weight:600;width:38%}
+.fix aside{background:var(--pale);padding:28px 32px 32px}.fix aside h3{font-size:22px;line-height:32px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.fix ol{counter-reset:n}.fix ol li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;border-top:1px solid var(--line);padding:11px 0}.fix ol li::before{content:counter(n);font-weight:600;color:var(--blue)}
+.fix .safe{border-top:1px solid var(--line);padding:14px 0 20px;font-weight:600}
+.fix .btn{display:block;text-align:center}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:64px}
+.steps li{border-top:3px solid var(--navy);padding-top:22px}
+.steps i{display:block;font-style:normal;font-size:44px;line-height:52px;font-weight:600;color:var(--blue)}
+.steps b{display:block;font-size:22px;line-height:32px;font-weight:600;margin-top:18px}
+.steps p{color:var(--soft);margin-top:10px}
+.next{background:var(--pale);margin-top:72px;padding:32px 36px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.next p{font-size:20px;font-weight:600;color:var(--navy)}
+
+.ask{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.ask h1{color:#fff;font-size:48px}.ask p{color:var(--on);margin:28px 0;font-size:20px}
+.ask div{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
+.ask .btn{font-size:20px;padding:18px 36px}
+.ask .mail{font-size:22px;font-weight:600}.ask .mail:hover{text-decoration:underline;text-underline-offset:5px}
+
+.case{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
+.back{color:var(--blue)}.back:hover{text-decoration:underline;text-underline-offset:4px}
+.case h1{font-size:36px;margin:10px 0 14px}.case .lead{color:var(--soft)}
+.case h2{font-size:20px;color:var(--navy);margin:22px 0 8px}
+.case li{border-top:1px solid var(--line);padding:5px 0}
+.case .ph{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.case .ph img{width:100%;height:clamp(200px,calc((100vh - 370px)/2),340px);object-fit:cover;border-radius:4px}
+.case figcaption{font-size:16px;margin-top:4px}
+
+@media (min-width:861px) and (max-height:800px){
+  .page{padding-top:26px;padding-bottom:26px}footer{padding-top:10px;padding-bottom:10px}h1{font-size:32px}
+  .hero{padding-top:16px;padding-bottom:16px}.facts{padding-top:16px;padding-bottom:16px}
+  .two{margin-top:16px}.rows>div{padding:9px 0}.rows h2{font-size:21px}.equip{padding:18px 26px}.equip dl>div{padding:8px 0}
+  .tabs{margin:10px 0 18px}.g img{height:clamp(180px,calc((100vh - 360px)/var(--r,1) - 60px),460px)}.steps{margin-top:30px}.next{margin-top:34px;padding:20px 28px}
+  .fix h2{font-size:24px}.fix .lead{margin:2px 0 10px}.fix th,.fix td{padding-top:8px;padding-bottom:8px}.fix aside{padding:18px 26px 22px}.fix ol li{padding:7px 0}.fix .safe{padding:10px 0 14px}
+  .case h1{font-size:28px;margin:4px 0 8px}.case .lead,.case li{font-size:16px;line-height:25px}.case li{padding:4px 0}.case h2{margin:12px 0 4px}.case .ph{gap:10px 14px}.case .ph img{height:calc((100vh - 320px)/2)}
+}
+@media (max-width:1240px){.hero .t{width:42vw}.hero h1{font-size:5vw}.hero video{width:54vw}.two{gap:40px}.case{gap:36px}.steps b{font-size:19px}}
+@media (max-width:860px){
+  body{font-size:17px;line-height:28px}
+  .page{padding-top:32px;padding-bottom:40px}
+  h1{font-size:30px;line-height:42px}h2{font-size:20px;line-height:30px}
+  .hero{flex-direction:column;justify-content:center;align-items:stretch;padding:28px 0 0}
+  .hero .t{width:auto;padding:0 20px}.hero h1{font-size:min(42px,11vw)}.hero p{margin:14px 0 20px}
+  .hero video{width:100%;margin-top:20px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%);mask-image:linear-gradient(180deg,transparent,#000 16%)}
+  .btn{padding:12px 22px}
+  .facts{grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:20px;padding-bottom:20px}.facts dt{font-size:15px;line-height:22px}.facts dd{font-size:16px;line-height:24px}
+  .two{display:block;margin-top:20px}.rows>div{padding:14px 0}.equip{margin-top:28px;padding:22px 20px}.equip dl>div{display:grid;grid-template-columns:110px 1fr;padding:10px 0}
+  .tabs{gap:0;margin:16px 0 20px;justify-content:space-between}.tabs a{padding:10px 6px;font-size:16px}
+  .g{grid-template-columns:1fr 1fr;gap:18px 12px}.g img{height:auto;aspect-ratio:4/3}.g:not(.four) li:first-child{grid-column:1/-1}.g b{font-size:17px;line-height:26px}
+  .vid svg{width:60px;height:60px}
+  .steps{display:block;margin-top:20px}.steps li{display:grid;grid-template-columns:22px 1fr;column-gap:14px;border-top:1px solid var(--line);padding:14px 0}
+  .steps i{font-size:24px;line-height:30px;grid-row:span 2}.steps b{font-size:18px;line-height:30px;margin:0}.steps p{margin:0}
+  .next{margin-top:20px;padding:22px 20px}.next p{font-size:18px}
+  .ask h1{font-size:30px}.ask p{font-size:17px;margin:20px 0}.ask .btn{font-size:18px;padding:14px 28px}.ask .mail{font-size:19px}
+  .fix{display:block}.fix h2{font-size:22px}.fix th,.fix td{padding:11px 12px 11px 0}.fix aside{margin-top:26px;padding:22px 20px}
+  .case{display:block}.case h1{font-size:28px;line-height:40px}.case .ph{margin-top:28px;gap:14px 12px}.case .ph img{height:auto;aspect-ratio:4/3}
+  footer{padding-top:14px;padding-bottom:14px}footer a{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="repair.html" aria-current="page">고장 · 개조</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="repair.html" aria-current="page">고장 · 개조</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header>
+<main>
+<div class="page"><h1>고장 · 개조</h1><nav class="tabs" aria-label="고장 · 개조 고르기"><a href="#film">필름 끊어짐</a><a href="#jam">밴드 걸림</a><a href="#weld">붙임 불량</a><a href="#retrofit">랩핑기 개조</a></nav><section data-t="film"><div class="fix"><div><h2>랩핑기 필름 끊어짐</h2><p class="lead">언제, 어디서 끊어지는지 적어 두면 원인을 빨리 찾을 수 있습니다.</p>
+<table><thead><tr><th scope="col">원인</th><th scope="col">점검할 곳</th></tr></thead><tbody><tr><th scope="row">필름 불량</th><td>찍힌 롤 가장자리, 추운 곳에 둔 필름, 바뀐 제품</td></tr><tr><th scope="row">롤러 · 필름 길 이상</th><td>롤러 찌꺼기, 패인 고무, 필름 끼운 길</td></tr><tr><th scope="row">너무 센 설정</th><td>프리스트레치, 장력, 댄서 센서</td></tr><tr><th scope="row">짐 모양</th><td>날카로운 모서리, 팔레트 못, 나무 가시</td></tr><tr><th scope="row">급한 회전</th><td>턴테이블 속도, 출발 속도</td></tr></tbody></table></div>
+<aside><h3>점검 순서</h3><ol><li>새 필름 롤로 바꿔 봅니다.</li><li>롤러를 닦고 필름 길을 봅니다.</li><li>프리스트레치와 장력을 조금씩 낮춥니다.</li><li>짐 모서리에 보호대를 댑니다.</li></ol><p class="safe">롤러는 전원을 끄고 닦으세요.</p><a class="btn" href="contact.html">수리 문의</a></aside></div></section><section data-t="jam"><div class="fix"><div><h2>밴딩기 밴드 걸림</h2><p class="lead">밴드 끝이 어디까지 갔는지 보면 걸린 자리를 알 수 있습니다.</p>
+<table><thead><tr><th scope="col">원인</th><th scope="col">점검할 곳</th></tr></thead><tbody><tr><th scope="row">밴드 엉킴</th><td>릴 브레이크, 릴 가이드</td></tr><tr><th scope="row">송출 힘 부족</th><td>닳은 송출 롤러, 밴드 가루, 롤러 누르는 힘</td></tr><tr><th scope="row">아치에서 벗어남</th><td>아치 안 가루, 덮개 스프링, 휜 틀</td></tr><tr><th scope="row">기계 머리 막힘</th><td>히터와 집게 찌꺼기, 무딘 칼, 남은 밴드 조각</td></tr><tr><th scope="row">설정 · 밴드 안 맞음</th><td>송출 길이, 끝 감지 센서, 밴드 폭과 두께</td></tr></tbody></table></div>
+<aside><h3>점검 순서</h3><ol><li>전원을 끄고 걸린 밴드를 천천히 빼냅니다.</li><li>가루와 찌꺼기를 털어 냅니다.</li><li>밴드 끝을 반듯하게 잘라 넣습니다.</li><li>새 밴드 릴로 바꿔 봅니다.</li></ol><p class="safe">히터는 전원을 꺼도 한동안 뜨겁습니다.</p><a class="btn" href="contact.html">수리 문의</a></aside></div></section><section data-t="weld"><div class="fix"><div><h2>밴딩기 붙임 불량</h2><p class="lead">붙은 자리를 떼어 보면 원인을 알 수 있습니다.</p>
+<table><thead><tr><th scope="col">원인</th><th scope="col">점검할 곳</th></tr></thead><tbody><tr><th scope="row">히터가 안 데워짐</th><td>예열 시간, 히터 배선, 온도조절기, 온도센서</td></tr><tr><th scope="row">덜 녹음 (매끈하게 떨어짐)</th><td>히터 온도, 녹이는 시간, 누르는 시간</td></tr><tr><th scope="row">너무 녹음 (얇고 검게 탐)</th><td>히터 온도, 녹이는 시간, 히터 찌꺼기</td></tr><tr><th scope="row">비뚤게 물림 (한쪽만 붙음)</th><td>닳은 집게, 닳은 누름판</td></tr><tr><th scope="row">접촉 불량 · 오염 (가끔 떨어짐)</th><td>헐거운 단자, 밴드에 묻은 기름이나 물</td></tr></tbody></table></div>
+<aside><h3>점검 순서</h3><ol><li>히터 온도와 설정을 확인합니다.</li><li>히터와 누름판을 청소합니다.</li><li>녹이는 시간, 누르는 시간을 하나씩 맞춥니다.</li><li>조임 힘을 조금 낮춰 봅니다.</li></ol><p class="safe">히터는 전원을 끄고 식힌 뒤 만지세요.</p><a class="btn" href="contact.html">수리 문의</a></aside></div></section><section data-t="retrofit"><div class="fix"><div><h2>오래된 랩핑기 제어 개조</h2><p class="lead">몸통이 튼튼하면 PLC와 터치만 바꿔서 더 쓸 수 있습니다.</p>
+<table><thead><tr><th scope="col">개조 이유</th><th scope="col">바뀌는 점</th></tr></thead><tbody><tr><th scope="row">부품 단종</th><td>지금 구할 수 있는 PLC와 터치로 바뀝니다.</td></tr><tr><th scope="row">고장 찾기 어려움</th><td>알람 화면에 멈춘 이유가 글자로 나옵니다.</td></tr><tr><th scope="row">감으로 맞추는 설정</th><td>장력, 속도, 감는 횟수를 숫자로 넣습니다.</td></tr><tr><th scope="row">자주 바뀌는 짐</th><td>짐 종류별 설정을 저장해 골라 씁니다.</td></tr><tr><th scope="row">도면 · 프로그램 없음</th><td>기계 동작을 보고 새로 만듭니다.</td></tr></tbody></table></div>
+<aside><h3>문의할 때 보내 주세요</h3><ol><li>기계 명판과 제어반 안쪽 사진</li><li>불편한 점, 자주 나는 고장</li><li>감는 짐의 종류, 크기, 무게</li><li>더하고 싶은 기능</li></ol><p class="safe">제어반을 미리 만들어 두고 바꿔서 멈추는 시간을 줄입니다.</p><a class="btn" href="contact.html">개조 문의</a></aside></div></section></div>
+</main>
+<footer><b>에스제이제어</b><span>대표 이상진</span><span>사업자등록번호 364-11-02039</span><a href="https://blog.naver.com/freebattl" target="_blank" rel="noopener">네이버 블로그</a></footer>
+<script>
+(function () {
+  var S = [].slice.call(document.querySelectorAll('[data-t]')), A = [].slice.call(document.querySelectorAll('.tabs a'));
+  function show() {
+    var t = location.hash.slice(1); if (!S.some(function (s) { return s.dataset.t === t; })) t = S[0].dataset.t;
+    S.forEach(function (s) { s.hidden = s.dataset.t !== t; });
+    A.forEach(function (a) { if (a.hash === '#' + t) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  A.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', a.hash); show(); }); });
+  addEventListener('hashchange', show); show();
+})();
+</script>
+</body>
+</html>

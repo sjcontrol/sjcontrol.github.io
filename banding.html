@@ -68,7 +68,7 @@ label.i{display:flex;gap:6px;align-items:center}
 .h-top .h-ask:hover,.h-top .h-ask[aria-current]{background:var(--keyh)}
 .h-menu{display:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media (max-width:1100px){.h-nav{gap:24px}}
+@media (max-width:1100px){.h-nav{gap:20px}.h-top{font-size:17px}.h-top .h-ask{padding:12px 18px}}
 @media (max-width:860px){
   :root{--pad:20px;--hh:64px}
   .h-top .h-brand{font-size:22px}.h-brand img{width:40px;height:40px}
@@ -112,7 +112,7 @@ body>main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:20px va
 }
 </style>
 </head>
-<body><header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header><main>
+<body><header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="repair.html">고장 · 개조</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html">작업 사례</a><a href="repair.html">고장 · 개조</a><a href="simulator.html" aria-current="page">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header><main>
 <div id="view"><div id="hud"><div id="state" aria-live="polite"></div><div id="why"></div><div id="alarm" role="alert"></div></div>
   <div class="run"><button type="button" id="go">시작</button><button type="button" id="stop">정지</button></div></div>
 <div class="ctl"><h1>밴딩기 돌려 보기</h1><nav class="pick" style="--n:2" aria-label="시뮬레이터 고르기"><a href="simulator.html">랩핑기</a><a href="banding.html" aria-current=page>밴딩기</a></nav>

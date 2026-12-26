@@ -30,7 +30,7 @@
 .h-top .h-ask:hover,.h-top .h-ask[aria-current]{background:var(--keyh)}
 .h-menu{display:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media (max-width:1100px){.h-nav{gap:24px}}
+@media (max-width:1100px){.h-nav{gap:20px}.h-top{font-size:17px}.h-top .h-ask{padding:12px 18px}}
 @media (max-width:860px){
   :root{--pad:20px;--hh:64px}
   .h-top .h-brand{font-size:22px}.h-brand img{width:40px;height:40px}
@@ -89,6 +89,17 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
 .vid button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .vid svg{width:88px;height:88px}.vid.on button{display:none}
 
+.fix{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;align-items:start}
+.fix h2{font-size:28px;color:var(--navy)}.fix .lead{color:var(--soft);margin:6px 0 20px}
+.fix table{width:100%;border-collapse:collapse;text-align:left}
+.fix th,.fix td{border-top:1px solid var(--line);padding:13px 16px 13px 0;vertical-align:top}
+.fix thead th{border-top:0;border-bottom:2px solid var(--navy);font-size:16px;font-weight:600;color:var(--soft);padding:8px 16px 8px 0}
+.fix tbody th{font-weight:600;width:38%}
+.fix aside{background:var(--pale);padding:28px 32px 32px}.fix aside h3{font-size:22px;line-height:32px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.fix ol{counter-reset:n}.fix ol li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;border-top:1px solid var(--line);padding:11px 0}.fix ol li::before{content:counter(n);font-weight:600;color:var(--blue)}
+.fix .safe{border-top:1px solid var(--line);padding:14px 0 20px;font-weight:600}
+.fix .btn{display:block;text-align:center}
+
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:64px}
 .steps li{border-top:3px solid var(--navy);padding-top:22px}
 .steps i{display:block;font-style:normal;font-size:44px;line-height:52px;font-weight:600;color:var(--blue)}
@@ -117,6 +128,7 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
   .hero{padding-top:16px;padding-bottom:16px}.facts{padding-top:16px;padding-bottom:16px}
   .two{margin-top:16px}.rows>div{padding:9px 0}.rows h2{font-size:21px}.equip{padding:18px 26px}.equip dl>div{padding:8px 0}
   .tabs{margin:10px 0 18px}.g img{height:clamp(180px,calc((100vh - 360px)/var(--r,1) - 60px),460px)}.steps{margin-top:30px}.next{margin-top:34px;padding:20px 28px}
+  .fix h2{font-size:24px}.fix .lead{margin:2px 0 10px}.fix th,.fix td{padding-top:8px;padding-bottom:8px}.fix aside{padding:18px 26px 22px}.fix ol li{padding:7px 0}.fix .safe{padding:10px 0 14px}
   .case h1{font-size:28px;margin:4px 0 8px}.case .lead,.case li{font-size:16px;line-height:25px}.case li{padding:4px 0}.case h2{margin:12px 0 4px}.case .ph{gap:10px 14px}.case .ph img{height:calc((100vh - 320px)/2)}
 }
 @media (max-width:1240px){.hero .t{width:42vw}.hero h1{font-size:5vw}.hero video{width:54vw}.two{gap:40px}.case{gap:36px}.steps b{font-size:19px}}
@@ -137,13 +149,14 @@ footer b{font-weight:600;color:var(--ink)}footer a{margin-left:auto;color:var(--
   .steps i{font-size:24px;line-height:30px;grid-row:span 2}.steps b{font-size:18px;line-height:30px;margin:0}.steps p{margin:0}
   .next{margin-top:20px;padding:22px 20px}.next p{font-size:18px}
   .ask h1{font-size:30px}.ask p{font-size:17px;margin:20px 0}.ask .btn{font-size:18px;padding:14px 28px}.ask .mail{font-size:19px}
+  .fix{display:block}.fix h2{font-size:22px}.fix th,.fix td{padding:11px 12px 11px 0}.fix aside{margin-top:26px;padding:22px 20px}
   .case{display:block}.case h1{font-size:28px;line-height:40px}.case .ph{margin-top:28px;gap:14px 12px}.case .ph img{height:auto;aspect-ratio:4/3}
   footer{padding-top:14px;padding-bottom:14px}footer a{margin-left:0}
 }
 </style>
 </head>
 <body>
-<header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header>
+<header class="h-top"><a class="h-brand" href="index.html"><img src="logo_navy.png" alt="">에스제이제어</a><nav class="h-nav"><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="repair.html">고장 · 개조</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a class=h-ask href="contact.html">견적 · 문의</a></nav><details class="h-menu"><summary>메뉴</summary><div><a href="service.html">사업 분야</a><a href="cases.html" aria-current="page">작업 사례</a><a href="repair.html">고장 · 개조</a><a href="simulator.html">시뮬레이터</a><a href="process.html">진행 순서</a><a href="contact.html">견적 · 문의</a></div></details></header>
 <main>
 <div class="page case"><div><a class="back" href="cases.html#band">← 작업 사례</a><h1>밴딩기 PLC 제어반 신규 제작</h1><p class="lead">밴딩기 한 대의 제어반을 처음부터 만들었습니다. 판넬 제작부터 배선, PLC 프로그램, 터치 화면, 시운전과 인수인계까지 한 번에 맡았습니다.</p>
 <h2>작업 내용</h2><ul><li>제어반 판넬 제작 · 기계 쪽 로컬 배선</li><li>PLC 프로그램 작성</li><li>터치 화면 작화</li><li>인버터 통신 (PROFINET)</li><li>IO-Link 센서 (Balluff 발루프)</li><li>자동 연동 운전 · 인수인계</li></ul><h2>PLC 및 인버터</h2><ul><li>PLC · 인버터 : 지멘스 (분산 I/O)</li><li>통신 : PROFINET · IO-Link</li><li>차단기 · 전원 : 슈나이더</li><li>작업 연도 : 2026</li></ul></div>
